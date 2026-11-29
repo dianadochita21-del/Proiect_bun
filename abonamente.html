@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abonamente și prețuri – GeoFitt</title>
+    <meta
+      name="description"
+      content="Abonamente GeoFitt: Start, Pro, Elite și Student. Prețuri clare, 20% reducere la plata anuală și ședință de probă gratuită."
+    />
+    <meta name="keywords" content="abonament sală, prețuri fitness, GeoFitt abonamente, abonament student sală, personal training preț" />
+    <meta name="theme-color" content="#FFF6F9" />
+
+    <!-- Open Graph (previzualizare la distribuire). La publicare, pune URL-uri absolute la og:image și adaugă og:url. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeoFitt" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:title" content="Abonamente și prețuri – GeoFitt" />
+    <meta
+      property="og:description"
+      content="Abonamente GeoFitt: Start, Pro, Elite și Student. Prețuri clare, 20% reducere la plata anuală și ședință de probă gratuită."
+    />
+    <meta property="og:image" content="images/hero/hero-alergare.jpg" />
+
+    <!-- Favicon (placeholder SVG – poate fi înlocuit cu favicon-ul final) -->
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+
+    <!-- Fonturi Google: preconnect + display=swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Marchează că JS e activ (stările ascunse pentru animații se aplică doar atunci) -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#continut">Sari la conținut</a>
+
+    <!-- Preloader -->
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+          <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="preloader__bar"></div>
+    </div>
+
+    <!-- ===== HEADER (identic pe toate paginile) ===== -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="GeoFitt – pagina principală"
+          ><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+            <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg
+          ><span>Geo<b>Fitt</b></span></a
+        >
+        <nav class="nav" aria-label="Navigare principală">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="index.html">Acasă</a></li>
+            <li><a class="nav__link" href="despre.html">Despre</a></li>
+            <li><a class="nav__link" href="abonamente.html" aria-current="page">Abonamente</a></li>
+            <li><a class="nav__link" href="antrenori.html">Antrenori</a></li>
+            <li><a class="nav__link" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <a class="header__account" href="cont.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Contul meu</span>
+          </a>
+          <a class="btn btn--primary btn--sm header__cta" href="abonamente.html" data-magnetic
+          ><span>Începe acum</span
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <button class="burger" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="meniu-mobil">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Meniu mobil fullscreen -->
+    <div class="mobile-menu" id="meniu-mobil">
+      <nav aria-label="Navigare mobilă">
+        <ul class="mobile-menu__list">
+          <li>
+            <a class="mobile-menu__link" href="index.html" style="--i: 0"><small>01</small>Acasă</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="despre.html" style="--i: 1"><small>02</small>Despre</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="abonamente.html" style="--i: 2" aria-current="page"><small>03</small>Abonamente</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="antrenori.html" style="--i: 3"><small>04</small>Antrenori</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="contact.html" style="--i: 4"><small>05</small>Contact</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="cont.html" style="--i: 5"><small>06</small>Contul meu</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__foot">
+        <a class="btn btn--primary" href="abonamente.html"
+          ><span>Începe acum</span
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" /></svg
+        ></a>
+        <ul class="social">
+          <!-- SOCIAL MEDIA: înlocuiește href="#" cu linkurile reale ale sălii -->
+          <li>
+            <a href="#" aria-label="GeoFitt pe Instagram"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <path d="M17.5 6.5h.01" /></svg
+            ></a>
+          </li>
+          <li>
+            <a href="#" aria-label="GeoFitt pe Facebook"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+            ></a>
+          </li>
+          <li>
+            <a href="#" aria-label="GeoFitt pe TikTok"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5" /></svg
+            ></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <main id="continut">
+      <!-- Hero mic -->
+      <section class="page-hero">
+        <div class="hero__bg" data-parallax>
+          <!-- VIDEO în buclă, fără sunet. Pentru alt clip, suprascrie fișierul .mp4 și posterul (-poster.jpg). -->
+          <video
+            class="bg-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="metadata"
+            poster="images/hero/hero-abonamente-poster.jpg"
+            width="1280"
+            height="720"
+            aria-label="Clasă de Pilates pe aparate, cu instructor"
+          >
+            <source src="images/hero/hero-abonamente.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hero__overlay"></div>
+        <div class="hero__lines"></div>
+        <div class="container">
+          <nav class="breadcrumb hero-fade" aria-label="Fir de navigare">
+            <a href="index.html">Acasă</a><span aria-hidden="true">/</span><span>Abonamente</span>
+          </nav>
+          <h1 class="page-hero__title split">
+            <span class="w"><span style="--i: 0">Alege</span></span> <span class="w"><span style="--i: 1">planul</span></span>
+            <span class="w"><span style="--i: 2">tău.</span></span
+            ><br /><span class="w"><span class="accent" style="--i: 3">Începe</span></span>
+            <span class="w"><span class="accent" style="--i: 4">azi.</span></span>
+          </h1>
+          <p class="page-hero__sub hero-fade" style="--d: 150">
+            Prețuri clare, fără taxă de înscriere și fără contracte din care nu mai poți ieși. Plătești anual și economisești 20%.
+          </p>
+        </div>
+      </section>
+
+      <!-- Planuri -->
+      <section class="section">
+        <div class="container">
+          <!-- Toggle lunar / anual (reducerea se setează în js/main.js → DISCOUNT) -->
+          <div class="billing" data-reveal>
+            <button class="billing__label is-active" type="button" data-billing="monthly">Lunar</button>
+            <button class="switch" id="billing-toggle" type="button" role="switch" aria-checked="false" aria-label="Plată anuală cu 20% reducere"></button>
+            <button class="billing__label" type="button" data-billing="annual">Anual <span class="badge">-20%</span></button>
+          </div>
+          <div class="pricing-grid" data-stagger="110">
+            <article class="card plan" data-reveal data-tilt="4">
+              <div class="plan__top"><h3 class="plan__name">Start</h3></div>
+              <!-- PREȚ DE VERIFICAT -->
+              <p class="price"><span class="price__num" data-monthly="149">149</span><span class="price__unit">lei / lună</span></p>
+              <p class="plan__note" data-billing-note="149" aria-live="polite">Facturat lunar, fără contract pe termen lung.</p>
+              <p class="plan__desc">Intri, te antrenezi, pleci. Tot ce îți trebuie pentru forță și cardio.</p>
+              <ul class="plan__list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Acces la zona de forță și cardio</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Evaluare inițială cu un antrenor</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Program de antrenament de bază</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Vestiar standard cu duș</span>
+                </li>
+              </ul>
+              <a class="btn btn--ghost btn--block" href="contact.html?subiect=abonament" data-magnetic
+                ><span>Alege planul</span
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg
+              ></a>
+            </article>
+            <article class="card plan plan--featured border-anim" data-reveal data-tilt="4">
+              <div class="plan__top">
+                <h3 class="plan__name">Pro</h3>
+                <span class="badge">Cel mai ales</span>
+              </div>
+              <!-- PREȚ DE VERIFICAT -->
+              <p class="price"><span class="price__num" data-monthly="219">219</span><span class="price__unit">lei / lună</span></p>
+              <p class="plan__note" data-billing-note="219" aria-live="polite">Facturat lunar, fără contract pe termen lung.</p>
+              <p class="plan__desc">Acces complet și clase de grup, pentru cine vrea varietate și ritm.</p>
+              <ul class="plan__list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Acces complet: forță, cardio, funcțional</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>4 clase de grup pe lună</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Saună inclusă</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Înghețare abonament 14 zile/an</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Un invitat gratuit pe lună</span>
+                </li>
+              </ul>
+              <a class="btn btn--primary btn--block" href="contact.html?subiect=abonament" data-magnetic
+                ><span>Alege planul</span
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg
+              ></a>
+            </article>
+            <article class="card plan" data-reveal data-tilt="4">
+              <div class="plan__top"><h3 class="plan__name">Elite</h3></div>
+              <!-- PREȚ DE VERIFICAT -->
+              <p class="price"><span class="price__num" data-monthly="349">349</span><span class="price__unit">lei / lună</span></p>
+              <p class="plan__note" data-billing-note="349" aria-live="polite">Facturat lunar, fără contract pe termen lung.</p>
+              <p class="plan__desc">Fără limite: clase, antrenor personal și confort premium.</p>
+              <ul class="plan__list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Acces nelimitat în toate zonele</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Clase de grup nelimitate</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>2 sesiuni de personal training pe lună</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Vestiar premium, prosop și saună</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Înghețare abonament 30 zile/an</span>
+                </li>
+              </ul>
+              <a class="btn btn--ghost btn--block" href="contact.html?subiect=abonament" data-magnetic
+                ><span>Alege planul</span
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg
+              ></a>
+            </article>
+            <article class="card plan" data-reveal data-tilt="4">
+              <div class="plan__top">
+                <h3 class="plan__name">Student</h3>
+                <span class="badge badge--hot">Tineret</span>
+              </div>
+              <!-- PREȚ DE VERIFICAT -->
+              <p class="price"><span class="price__num" data-monthly="99">99</span><span class="price__unit">lei / lună</span></p>
+              <p class="plan__note" data-billing-note="99" aria-live="polite">Facturat lunar, fără contract pe termen lung.</p>
+              <p class="plan__desc">Pentru elevi și studenți sub 26 de ani, cu legitimație valabilă.</p>
+              <ul class="plan__list">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Acces la forță, cardio și funcțional</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Luni–Vineri până la 16:00 + weekend</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>2 clase de grup pe lună</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                  ><span>Evaluare inițială cu un antrenor</span>
+                </li>
+              </ul>
+              <a class="btn btn--ghost btn--block" href="contact.html?subiect=abonament" data-magnetic
+                ><span>Alege planul</span
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg
+              ></a>
+            </article>
+          </div>
+          <div class="live-extra-plans" data-extra-plans hidden></div>
+        </div>
+      </section>
+
+      <!-- Tabel comparativ -->
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Comparație</span>
+            <h2 class="title">Vezi exact ce primești.</h2>
+            <p class="lead">Pe telefon, glisează tabelul spre stânga pentru toate coloanele.</p>
+          </div>
+          <div class="table-wrap" data-reveal tabindex="0" role="region" aria-label="Tabel comparativ al abonamentelor">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <th scope="col">Funcționalitate</th>
+                  <th scope="col">Start</th>
+                  <th scope="col" class="is-featured">Pro</th>
+                  <th scope="col">Elite</th>
+                  <th scope="col">Student</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Zonă forță și cardio</th>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Zonă funcțională</th>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Evaluare inițială</th>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Clase de grup</th>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                  <td>4 / lună</td>
+                  <td>Nelimitat</td>
+                  <td>2 / lună</td>
+                </tr>
+                <tr>
+                  <th scope="row">Personal training</th>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                  <td>2 sesiuni / lună</td>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Saună</th>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Vestiar premium și prosop</th>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Înghețare abonament</th>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                  <td>14 zile / an</td>
+                  <td>30 zile / an</td>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Invitat gratuit</th>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                  <td>1 / lună</td>
+                  <td>4 / lună</td>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Acces în orele de vârf</th>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="yes"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="sr-only">Inclus</span></span
+                    >
+                  </td>
+                  <td>
+                    <span class="no"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                      ><span class="sr-only">Neinclus</span></span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ce include orice abonament -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Inclus peste tot</span>
+            <h2 class="title">Ce primești cu orice abonament.</h2>
+          </div>
+          <div class="grid grid--3" data-stagger="80">
+            <article class="card" data-reveal data-tilt>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="8" y="2" width="8" height="4" rx="1" />
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                  <path d="m9 14 2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Evaluare inițială</h3>
+              <p>Măsurători, test de mobilitate și o discuție despre obiectivele tale, înainte de primul antrenament.</p>
+            </article>
+            <article class="card" data-reveal data-tilt>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <h3>Dulap cu încuietoare</h3>
+              <p>Îți lași lucrurile în siguranță pe durata antrenamentului, fără lacăt adus de acasă.</p>
+            </article>
+            <article class="card" data-reveal data-tilt>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" />
+                </svg>
+              </div>
+              <h3>Dușuri și apă</h3>
+              <p>Dușuri cu apă caldă non-stop și dozatoare de apă filtrată în fiecare zonă.</p>
+            </article>
+            <article class="card" data-reveal data-tilt>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12.55a11 11 0 0 1 14 0" />
+                  <path d="M8.5 16.4a6 6 0 0 1 7 0" />
+                  <path d="M2 8.8a15 15 0 0 1 20 0" />
+                  <path d="M12 20h.01" />
+                </svg>
+              </div>
+              <h3>Wi-Fi gratuit</h3>
+              <p>Conexiune rapidă în toată sala, pentru playlist-ul tău sau aplicația de antrenament.</p>
+            </article>
+            <article class="card" data-reveal data-tilt>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="m16 11 2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Antrenor de sală</h3>
+              <p>Un antrenor este mereu disponibil în sală pentru întrebări despre aparate și execuție.</p>
+            </article>
+            <article class="card" data-reveal data-tilt>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+              </div>
+              <h3>Fără taxă de înscriere</h3>
+              <p>Plătești doar abonamentul. Cardul de acces este gratuit la prima emitere.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bandă video: crește la scroll (initScrollFx) -->
+      <section class="section section--tight" aria-label="Tot ce ai nevoie. Nimic în plus.">
+        <div class="video-band" data-video-band>
+          <video
+            class="bg-video"
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="none"
+            poster="images/video/band-studio-poster.jpg"
+            width="960"
+            height="540"
+            aria-label="Clasă pe aparate de Pilates, cu instructor"
+          >
+            <source src="images/video/band-studio.mp4" type="video/mp4" />
+          </video>
+          <div class="video-band__overlay"></div>
+          <div class="video-band__content" data-reveal>
+            <span class="eyebrow">Un abonament, toată sala</span>
+            <h2 class="title">Tot ce ai nevoie. Nimic în plus.</h2>
+            <p>Fără taxe ascunse, fără contracte lungi. Vii, te antrenezi și vezi rezultatele.</p>
+            <a class="btn btn--primary" href="contact.html?subiect=proba" data-magnetic
+              ><span>Încearcă gratuit</span
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Disponibilitate clase în timp real -->
+      <section class="section" id="program-disponibil">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Disponibilitate</span>
+            <h2 class="title">Clasele următoare și locurile rămase.</h2>
+            <p class="lead">Actualizat automat. Pentru programul complet și filtrare pe instructori, mergi la <a href="antrenori.html#program-clase">Program clase</a>.</p>
+          </div>
+          <div data-live-schedule="compact"></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section--alt" id="faq">
+        <div class="container">
+          <div class="section-head section-head--center" data-reveal>
+            <span class="eyebrow">Întrebări frecvente</span>
+            <h2 class="title">Răspunsuri, înainte să întrebi.</h2>
+          </div>
+          <!-- RĂSPUNSURI DE VERIFICAT cu regulamentul real al sălii -->
+          <div class="faq" data-stagger="70">
+            <div class="faq__item" data-reveal>
+              <h3>
+                <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1">
+                  <span>Există o perioadă minimă de contract?</span
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-1" role="region">
+                <div>
+                  <p>
+                    Nu. Abonamentul lunar se reînnoiește de la o lună la alta și îl poți opri oricând. Abonamentul anual se plătește integral în avans și îți
+                    aduce 20% reducere față de prețul lunar.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq__item" data-reveal>
+              <h3>
+                <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2">
+                  <span>Pot îngheța abonamentul dacă plec din oraș sau mă accidentez?</span
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-2" role="region">
+                <div>
+                  <p>
+                    Da. Planul Pro include 14 zile de înghețare pe an, iar Elite 30 de zile. Pentru motive medicale, cu adeverință, înghețăm orice abonament pe
+                    durata recuperării.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq__item" data-reveal>
+              <h3>
+                <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3">
+                  <span>Sala e deschisă în zilele de sărbătoare?</span
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-3" role="region">
+                <div>
+                  <p>
+                    În sărbătorile legale funcționăm cu program redus, de regulă 09:00–17:00. Suntem închiși doar în prima zi de Crăciun, de Paște și pe 1
+                    ianuarie. Anunțăm programul exact la recepție și pe rețelele sociale.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq__item" data-reveal>
+              <h3>
+                <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-4">
+                  <span>De la ce vârstă mă pot înscrie?</span
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-4" role="region">
+                <div>
+                  <p>
+                    De la 16 ani te poți antrena singur, cu acordul scris al unui părinte. Între 14 și 16 ani, accesul se face doar însoțit de un adult sau în
+                    cadrul sesiunilor cu antrenor.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq__item" data-reveal>
+              <h3>
+                <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5">
+                  <span>Antrenorul personal este inclus în abonament?</span
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-5" role="region">
+                <div>
+                  <p>
+                    Planul Elite include două sesiuni de personal training pe lună. La celelalte planuri primești evaluarea inițială și un program de bază, iar
+                    sesiunile cu antrenor se achită separat, individual sau în pachete.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq__item" data-reveal>
+              <h3>
+                <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-6">
+                  <span>Cum îmi anulez abonamentul?</span
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-6" role="region">
+                <div>
+                  <p>
+                    Ne anunți la recepție sau prin email cu cel puțin 7 zile înainte de data reînnoirii. Nu percepem taxe de anulare și nu îți cerem să explici
+                    de ce.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq__item" data-reveal>
+              <h3>
+                <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-7">
+                  <span>Pot schimba planul pe parcurs?</span
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-7" role="region">
+                <div>
+                  <p>
+                    Da. Treci la un plan superior oricând și plătești doar diferența pentru zilele rămase. Trecerea la un plan inferior se aplică de la
+                    următoarea reînnoire.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA final -->
+      <section class="section">
+        <div class="container">
+          <div class="cta" data-reveal>
+            <video
+              class="bg-video cta__video"
+              muted
+              loop
+              playsinline
+              disablepictureinpicture
+              disableremoteplayback
+              preload="none"
+              poster="images/video/cta-studio-poster.jpg"
+              width="960"
+              height="540"
+              aria-hidden="true"
+            >
+              <source src="images/video/cta-studio.mp4" type="video/mp4" />
+            </video>
+            <h2>Ședință de probă gratuită.</h2>
+            <p>Nu ești sigur ce plan ți se potrivește? Vino la un antrenament de probă și alegem împreună, după ce vezi sala.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="contact.html?subiect=proba" data-magnetic
+                ><span>Rezervă ședința de probă</span
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER (identic pe toate paginile) ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__about">
+            <a class="logo" href="index.html" aria-label="GeoFitt – pagina principală"
+              ><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+                <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                  d="M28.4 33 32 15h7.4M30.4 24.2h5.6"
+                  fill="none"
+                  stroke="#0F0A12"
+                  stroke-width="3.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              ><span>Geo<b>Fitt</b></span></a
+            >
+            <p>Sală de forță, cardio și clase de grup. Antrenori certificați, echipamente întreținute și o comunitate care te ține în priză.</p>
+            <ul class="social">
+              <!-- SOCIAL MEDIA: înlocuiește href="#" cu linkurile reale ale sălii -->
+              <li>
+                <a href="#" aria-label="GeoFitt pe Instagram"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <path d="M17.5 6.5h.01" /></svg
+                ></a>
+              </li>
+              <li>
+                <a href="#" aria-label="GeoFitt pe Facebook"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+                ></a>
+              </li>
+              <li>
+                <a href="#" aria-label="GeoFitt pe TikTok"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5" /></svg
+                ></a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Linkuri rapide</h3>
+            <ul class="footer__links">
+              <li><a href="index.html">Acasă</a></li>
+              <li><a href="despre.html">Despre noi</a></li>
+              <li><a href="abonamente.html">Abonamente</a></li>
+              <li><a href="antrenori.html">Antrenori</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="cont.html">Contul meu</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Program</h3>
+            <!-- PROGRAM DE VERIFICAT -->
+            <ul class="footer__links">
+              <li>Luni – Vineri: 06:00 – 23:00</li>
+              <li>Sâmbătă – Duminică: 08:00 – 21:00</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <!-- DATE DE CONTACT DE VERIFICAT: adresă, telefon, email -->
+            <ul class="footer__links">
+              <li>Strada [Nume], nr. [X], [Oraș]</li>
+              <li><a href="tel:+40700000000">07xx xxx xxx</a></li>
+              <li><a href="mailto:contact@geofitt.ro">contact@geofitt.ro</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© <span data-year>2026</span> GeoFitt. Toate drepturile rezervate.</p>
+          <ul class="footer__legal">
+            <li><a href="politica-confidentialitate.html">Politica de confidențialitate</a></li>
+            <li><a href="politica-confidentialitate.html#termeni">Termeni și condiții</a></li>
+            <li><a href="politica-confidentialitate.html#cookies">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="Înapoi sus">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </svg>
+    </button>
+
+    <script src="js/store.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

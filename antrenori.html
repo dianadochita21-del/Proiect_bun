@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Antrenori – Echipa GeoFitt</title>
+    <meta
+      name="description"
+      content="Cunoaște antrenorii GeoFitt: forță, cardio, yoga și mobilitate, nutriție și recuperare. Rezervă o sesiune cu antrenorul potrivit."
+    />
+    <meta name="keywords" content="antrenor personal, antrenori GeoFitt, personal trainer, instructor yoga, nutriționist sportiv, kinetoterapeut" />
+    <meta name="theme-color" content="#FFF6F9" />
+
+    <!-- Open Graph (previzualizare la distribuire). La publicare, pune URL-uri absolute la og:image și adaugă og:url. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeoFitt" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:title" content="Antrenori – Echipa GeoFitt" />
+    <meta
+      property="og:description"
+      content="Cunoaște antrenorii GeoFitt: forță, cardio, yoga și mobilitate, nutriție și recuperare. Rezervă o sesiune cu antrenorul potrivit."
+    />
+    <meta property="og:image" content="images/hero/hero-alergare.jpg" />
+
+    <!-- Favicon (placeholder SVG – poate fi înlocuit cu favicon-ul final) -->
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+
+    <!-- Fonturi Google: preconnect + display=swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Marchează că JS e activ (stările ascunse pentru animații se aplică doar atunci) -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#continut">Sari la conținut</a>
+
+    <!-- Preloader -->
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+          <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="preloader__bar"></div>
+    </div>
+
+    <!-- ===== HEADER (identic pe toate paginile) ===== -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="GeoFitt – pagina principală"
+          ><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+            <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg
+          ><span>Geo<b>Fitt</b></span></a
+        >
+        <nav class="nav" aria-label="Navigare principală">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="index.html">Acasă</a></li>
+            <li><a class="nav__link" href="despre.html">Despre</a></li>
+            <li><a class="nav__link" href="abonamente.html">Abonamente</a></li>
+            <li><a class="nav__link" href="antrenori.html" aria-current="page">Antrenori</a></li>
+            <li><a class="nav__link" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <a class="header__account" href="cont.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Contul meu</span>
+          </a>
+          <a class="btn btn--primary btn--sm header__cta" href="abonamente.html" data-magnetic
+          ><span>Începe acum</span
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <button class="burger" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="meniu-mobil">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Meniu mobil fullscreen -->
+    <div class="mobile-menu" id="meniu-mobil">
+      <nav aria-label="Navigare mobilă">
+        <ul class="mobile-menu__list">
+          <li>
+            <a class="mobile-menu__link" href="index.html" style="--i: 0"><small>01</small>Acasă</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="despre.html" style="--i: 1"><small>02</small>Despre</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="abonamente.html" style="--i: 2"><small>03</small>Abonamente</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="antrenori.html" style="--i: 3" aria-current="page"><small>04</small>Antrenori</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="contact.html" style="--i: 4"><small>05</small>Contact</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="cont.html" style="--i: 5"><small>06</small>Contul meu</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__foot">
+        <a class="btn btn--primary" href="abonamente.html"
+          ><span>Începe acum</span
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" /></svg
+        ></a>
+        <ul class="social">
+          <!-- SOCIAL MEDIA: înlocuiește href="#" cu linkurile reale ale sălii -->
+          <li>
+            <a href="#" aria-label="GeoFitt pe Instagram"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <path d="M17.5 6.5h.01" /></svg
+            ></a>
+          </li>
+          <li>
+            <a href="#" aria-label="GeoFitt pe Facebook"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+            ></a>
+          </li>
+          <li>
+            <a href="#" aria-label="GeoFitt pe TikTok"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5" /></svg
+            ></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <main id="continut">
+      <!-- Hero mic -->
+      <section class="page-hero">
+        <div class="hero__bg" data-parallax>
+          <!-- VIDEO în buclă, fără sunet. Pentru alt clip, suprascrie fișierul .mp4 și posterul (-poster.jpg). -->
+          <video
+            class="bg-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="metadata"
+            poster="images/hero/hero-antrenori-poster.jpg"
+            width="1280"
+            height="720"
+            aria-label="Antrenor care lucrează genuflexiuni alături de o clientă"
+          >
+            <source src="images/hero/hero-antrenori.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hero__overlay"></div>
+        <div class="hero__lines"></div>
+        <div class="container">
+          <nav class="breadcrumb hero-fade" aria-label="Fir de navigare">
+            <a href="index.html">Acasă</a><span aria-hidden="true">/</span><span>Antrenori</span>
+          </nav>
+          <h1 class="page-hero__title split">
+            <span class="w"><span style="--i: 0">Oamenii</span></span> <span class="w"><span style="--i: 1">care</span></span>
+            <span class="w"><span style="--i: 2">te</span></span
+            ><br /><span class="w"><span class="accent" style="--i: 3">împing</span></span>
+            <span class="w"><span class="accent" style="--i: 4">mai</span></span> <span class="w"><span class="accent" style="--i: 5">departe.</span></span>
+          </h1>
+          <p class="page-hero__sub hero-fade" style="--d: 150">
+            Fiecare antrenor GeoFitt are o specializare clară și certificări la zi. Alege-l pe cel potrivit obiectivului tău.
+          </p>
+        </div>
+      </section>
+
+      <!-- Echipa -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Echipa</span>
+            <h2 class="title">Alege după specializare.</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrează antrenorii după specializare" data-reveal>
+            <button class="filter" type="button" data-filter="toate" aria-pressed="true">Toate</button>
+            <button class="filter" type="button" data-filter="forta" aria-pressed="false">Forță</button>
+            <button class="filter" type="button" data-filter="cardio" aria-pressed="false">Cardio</button>
+            <button class="filter" type="button" data-filter="yoga" aria-pressed="false">Yoga & Mobilitate</button>
+            <button class="filter" type="button" data-filter="nutritie" aria-pressed="false">Nutriție</button>
+            <button class="filter" type="button" data-filter="recuperare" aria-pressed="false">Recuperare</button>
+          </div>
+          <!-- ANTRENORI: nume, biografii și certificări PLACEHOLDER – de înlocuit cu datele reale -->
+          <div class="grid grid--3" id="trainer-grid" data-stagger="100" aria-live="polite">
+            <div class="trainer-item" data-cat="forta">
+              <article class="card trainer" data-reveal data-tilt="4">
+                <div class="trainer__media" data-initials="AP">
+                  <!-- IMAGINE ILUSTRATIVĂ generată cu AI (nu este o persoană reală). Înlocuiește cu poza reală a antrenorului -->
+                  <img src="images/antrenori/antrenor-1.jpg" alt="Andrei Pop, antrenor personal GeoFitt" width="800" height="1000" loading="lazy" />
+                  <div class="trainer__overlay">
+                    <q>Tehnica bate greutatea. Întotdeauna.</q>
+                    <ul class="trainer__social">
+                      <li>
+                        <a href="#" aria-label="Instagram Andrei Pop"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <path d="M17.5 6.5h.01" /></svg
+                        ></a>
+                      </li>
+                      <li>
+                        <a href="#" aria-label="Facebook Andrei Pop"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+                        ></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="trainer__body">
+                  <h3>Andrei Pop</h3>
+                  <p class="trainer__role">Antrenor personal · Forță</p>
+                  <p>
+                    Lucrează de 9 ani cu începători și sportivi de performanță pe forță și hipertrofie. Pune tehnica înaintea kilogramelor și îți construiește
+                    progresul pe cicluri clare de 8 săptămâni. Certificat NASM-CPT.
+                  </p>
+                  <ul class="tags">
+                    <li class="tag">Forță</li>
+                    <li class="tag">Hipertrofie</li>
+                    <li class="tag">Powerlifting</li>
+                  </ul>
+                  <a class="btn btn--ghost btn--sm btn--block" href="contact.html?subiect=antrenor" data-magnetic
+                    ><span>Rezervă cu Andrei</span
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+            </div>
+            <div class="trainer-item" data-cat="cardio">
+              <article class="card trainer" data-reveal data-tilt="4">
+                <div class="trainer__media" data-initials="IM">
+                  <!-- IMAGINE ILUSTRATIVĂ generată cu AI (nu este o persoană reală). Înlocuiește cu poza reală a antrenorului -->
+                  <img src="images/antrenori/antrenor-2.jpg" alt="Ioana Mureșan, instructor GeoFitt" width="800" height="1000" loading="lazy" />
+                  <div class="trainer__overlay">
+                    <q>Zece minute bine făcute schimbă toată ziua.</q>
+                    <ul class="trainer__social">
+                      <li>
+                        <a href="#" aria-label="Instagram Ioana Mureșan"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <path d="M17.5 6.5h.01" /></svg
+                        ></a>
+                      </li>
+                      <li>
+                        <a href="#" aria-label="Facebook Ioana Mureșan"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+                        ></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="trainer__body">
+                  <h3>Ioana Mureșan</h3>
+                  <p class="trainer__role">Instructor · Cardio & HIIT</p>
+                  <p>
+                    Conduce clasele de HIIT și Spinning și antrenează alergători pentru primul lor 10 km sau semimaraton. Îți calculează zonele de puls și te
+                    învață să dozezi efortul. Instructor certificat Spinning® și ACE Group Fitness.
+                  </p>
+                  <ul class="tags">
+                    <li class="tag">HIIT</li>
+                    <li class="tag">Spinning</li>
+                    <li class="tag">Alergare</li>
+                  </ul>
+                  <a class="btn btn--ghost btn--sm btn--block" href="contact.html?subiect=antrenor" data-magnetic
+                    ><span>Rezervă cu Ioana</span
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+            </div>
+            <div class="trainer-item" data-cat="yoga">
+              <article class="card trainer" data-reveal data-tilt="4">
+                <div class="trainer__media" data-initials="DR">
+                  <!-- IMAGINE ILUSTRATIVĂ generată cu AI (nu este o persoană reală). Înlocuiește cu poza reală a antrenorului -->
+                  <img src="images/antrenori/antrenor-3.jpg" alt="Diana Rus, instructor GeoFitt" width="800" height="1000" loading="lazy" />
+                  <div class="trainer__overlay">
+                    <q>Mobilitatea e forța pe care n-o vezi.</q>
+                    <ul class="trainer__social">
+                      <li>
+                        <a href="#" aria-label="Instagram Diana Rus"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <path d="M17.5 6.5h.01" /></svg
+                        ></a>
+                      </li>
+                      <li>
+                        <a href="#" aria-label="Facebook Diana Rus"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+                        ></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="trainer__body">
+                  <h3>Diana Rus</h3>
+                  <p class="trainer__role">Instructor · Yoga & Mobilitate</p>
+                  <p>
+                    Predă Vinyasa și sesiuni de mobilitate pentru cei care stau mult la birou sau ridică greu. Orele ei combină respirația cu lucrul pe
+                    amplitudine, fără acrobații inutile. Certificată RYT-200 Yoga Alliance.
+                  </p>
+                  <ul class="tags">
+                    <li class="tag">Yoga</li>
+                    <li class="tag">Mobilitate</li>
+                    <li class="tag">Pilates</li>
+                  </ul>
+                  <a class="btn btn--ghost btn--sm btn--block" href="contact.html?subiect=antrenor" data-magnetic
+                    ><span>Rezervă cu Diana</span
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+            </div>
+            <div class="trainer-item" data-cat="nutritie forta">
+              <article class="card trainer" data-reveal data-tilt="4">
+                <div class="trainer__media" data-initials="MA">
+                  <!-- IMAGINE ILUSTRATIVĂ generată cu AI (nu este o persoană reală). Înlocuiește cu poza reală a antrenorului -->
+                  <img src="images/antrenori/antrenor-4.jpg" alt="Mihai Ardelean, antrenor GeoFitt" width="800" height="1000" loading="lazy" />
+                  <div class="trainer__overlay">
+                    <q>Nu ții dietă. Îți construiești obiceiuri.</q>
+                    <ul class="trainer__social">
+                      <li>
+                        <a href="#" aria-label="Instagram Mihai Ardelean"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <path d="M17.5 6.5h.01" /></svg
+                        ></a>
+                      </li>
+                      <li>
+                        <a href="#" aria-label="Facebook Mihai Ardelean"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+                        ></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="trainer__body">
+                  <h3>Mihai Ardelean</h3>
+                  <p class="trainer__role">Antrenor · Nutriție sportivă</p>
+                  <p>
+                    Îți face un plan alimentar pe care chiar îl poți ține: fără liste interzise, cu porții adaptate programului tău. Lucrează în paralel cu
+                    antrenorul tău pentru slăbit sau masă musculară. Master în Nutriție Sportivă, certificat ISSN.
+                  </p>
+                  <ul class="tags">
+                    <li class="tag">Nutriție</li>
+                    <li class="tag">Recompoziție</li>
+                    <li class="tag">Forță</li>
+                  </ul>
+                  <a class="btn btn--ghost btn--sm btn--block" href="contact.html?subiect=antrenor" data-magnetic
+                    ><span>Rezervă cu Mihai</span
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+            </div>
+            <div class="trainer-item" data-cat="recuperare yoga">
+              <article class="card trainer" data-reveal data-tilt="4">
+                <div class="trainer__media" data-initials="RS">
+                  <!-- IMAGINE ILUSTRATIVĂ generată cu AI (nu este o persoană reală). Înlocuiește cu poza reală a antrenorului -->
+                  <img src="images/antrenori/antrenor-5.jpg" alt="Raluca Sabo, kinetoterapeut GeoFitt" width="800" height="1000" loading="lazy" />
+                  <div class="trainer__overlay">
+                    <q>Durerea e o informație, nu o sentință.</q>
+                    <ul class="trainer__social">
+                      <li>
+                        <a href="#" aria-label="Instagram Raluca Sabo"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <path d="M17.5 6.5h.01" /></svg
+                        ></a>
+                      </li>
+                      <li>
+                        <a href="#" aria-label="Facebook Raluca Sabo"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+                        ></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="trainer__body">
+                  <h3>Raluca Sabo</h3>
+                  <p class="trainer__role">Kinetoterapeut · Recuperare</p>
+                  <p>
+                    Se ocupă de revenirea după accidentări și de durerile de spate, umăr sau genunchi care te țin departe de antrenament. Începe cu o evaluare
+                    posturală și îți dă exerciții corective precise. Licențiată în Kinetoterapie, curs DNS nivel A.
+                  </p>
+                  <ul class="tags">
+                    <li class="tag">Recuperare</li>
+                    <li class="tag">Postură</li>
+                    <li class="tag">Mobilitate</li>
+                  </ul>
+                  <a class="btn btn--ghost btn--sm btn--block" href="contact.html?subiect=antrenor" data-magnetic
+                    ><span>Rezervă cu Raluca</span
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+            </div>
+            <div class="trainer-item" data-cat="cardio forta">
+              <article class="card trainer" data-reveal data-tilt="4">
+                <div class="trainer__media" data-initials="VC">
+                  <!-- IMAGINE ILUSTRATIVĂ generată cu AI (nu este o persoană reală). Înlocuiește cu poza reală a antrenorului -->
+                  <img src="images/antrenori/antrenor-6.jpg" alt="Vlad Chereji, antrenor GeoFitt" width="800" height="1000" loading="lazy" />
+                  <div class="trainer__overlay">
+                    <q>Antrenează-te pentru viața din afara sălii.</q>
+                    <ul class="trainer__social">
+                      <li>
+                        <a href="#" aria-label="Instagram Vlad Chereji"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <path d="M17.5 6.5h.01" /></svg
+                        ></a>
+                      </li>
+                      <li>
+                        <a href="#" aria-label="Facebook Vlad Chereji"
+                          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+                        ></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="trainer__body">
+                  <h3>Vlad Chereji</h3>
+                  <p class="trainer__role">Antrenor · Funcțional & Anduranță</p>
+                  <p>
+                    Antrenează cu kettlebell, TRX și sandbag pentru condiție fizică generală și curse cu obstacole. Sesiunile lui sunt scurte, dense și măsurate
+                    cu cronometrul. Certificat StrongFirst SFG I și CrossFit Level 1.
+                  </p>
+                  <ul class="tags">
+                    <li class="tag">Kettlebell</li>
+                    <li class="tag">TRX</li>
+                    <li class="tag">Anduranță</li>
+                  </ul>
+                  <a class="btn btn--ghost btn--sm btn--block" href="contact.html?subiect=antrenor" data-magnetic
+                    ><span>Rezervă cu Vlad</span
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="muted" id="filter-empty" hidden>Momentan nu avem antrenori în această categorie.</p>
+        </div>
+      </section>
+
+      <div class="marquee marquee--outline" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>FORȚĂ</span><i>•</i><span>DISCIPLINĂ</span><i>•</i><span>REZULTATE</span><i>•</i><span>COMUNITATE</span><i>•</i><span>PROGRES</span><i>•</i
+            ><span>ENERGIE</span><i>•</i>
+          </div>
+          <div class="marquee__group">
+            <span>FORȚĂ</span><i>•</i><span>DISCIPLINĂ</span><i>•</i><span>REZULTATE</span><i>•</i><span>COMUNITATE</span><i>•</i><span>PROGRES</span><i>•</i
+            ><span>ENERGIE</span><i>•</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bandă video: crește la scroll (initScrollFx) -->
+      <section class="section section--tight" aria-label="Cineva care te vede cu adevărat.">
+        <div class="video-band" data-video-band>
+          <video
+            class="bg-video"
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="none"
+            poster="images/video/band-instructor-poster.jpg"
+            width="960"
+            height="540"
+            aria-label="Instructor care ghidează o clientă la aparatul de Pilates"
+          >
+            <source src="images/video/band-instructor.mp4" type="video/mp4" />
+          </video>
+          <div class="video-band__overlay"></div>
+          <div class="video-band__content" data-reveal>
+            <span class="eyebrow">Unu la unu</span>
+            <h2 class="title">Cineva care te vede cu adevărat.</h2>
+            <p>Un antrenor bun nu numără repetări. Observă, corectează și știe când să te împingă și când să te oprească.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cum lucrăm -->
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Proces</span>
+            <h2 class="title">Cum lucrăm cu un antrenor.</h2>
+            <p class="lead">Trei pași simpli, de la prima discuție până la rezultate pe care le poți măsura.</p>
+          </div>
+          <div class="grid grid--3 steps" data-stagger="130">
+            <article class="card step" data-reveal data-tilt>
+              <h3>Evaluare</h3>
+              <p>Începem cu 45 de minute de măsurători, teste de mobilitate și forță și o discuție sinceră despre program, somn și accidentări mai vechi.</p>
+            </article>
+            <article class="card step" data-reveal data-tilt>
+              <h3>Plan personalizat</h3>
+              <p>Primești un program construit pe nivelul și timpul tău: exerciții, serii, greutăți de pornire și, la cerere, repere de alimentație.</p>
+            </article>
+            <article class="card step" data-reveal data-tilt>
+              <h3>Urmărire progres</h3>
+              <p>Notăm fiecare antrenament și refacem măsurătorile la patru săptămâni. Dacă cifrele stagnează, schimbăm planul, nu scuzele.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Programul claselor & locuri disponibile (sincronizat din admin) -->
+      <section class="section" id="program-clase">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Program live</span>
+            <h2 class="title">Clase programate și locuri disponibile.</h2>
+            <p class="lead">Programul se actualizează automat din sistemul sălii. Filtrează după activitate sau instructor.</p>
+          </div>
+          <div data-live-schedule="full"></div>
+        </div>
+      </section>
+
+      <!-- CTA final -->
+      <section class="section">
+        <div class="container">
+          <div class="cta" data-reveal>
+            <video
+              class="bg-video cta__video"
+              muted
+              loop
+              playsinline
+              disablepictureinpicture
+              disableremoteplayback
+              preload="none"
+              poster="images/video/cta-studio-poster.jpg"
+              width="960"
+              height="540"
+              aria-hidden="true"
+            >
+              <source src="images/video/cta-studio.mp4" type="video/mp4" />
+            </video>
+            <h2>Găsește planul care include antrenorul tău.</h2>
+            <p>Abonamentul Elite vine cu două sesiuni de personal training pe lună. La celelalte planuri, adaugi sesiuni oricând.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="abonamente.html" data-magnetic
+                ><span>Vezi abonamentele</span
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg></a
+              ><a class="btn btn--ghost" href="contact.html?subiect=antrenor" data-magnetic
+                ><span>Cere o recomandare</span
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER (identic pe toate paginile) ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__about">
+            <a class="logo" href="index.html" aria-label="GeoFitt – pagina principală"
+              ><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+                <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                  d="M28.4 33 32 15h7.4M30.4 24.2h5.6"
+                  fill="none"
+                  stroke="#0F0A12"
+                  stroke-width="3.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              ><span>Geo<b>Fitt</b></span></a
+            >
+            <p>Sală de forță, cardio și clase de grup. Antrenori certificați, echipamente întreținute și o comunitate care te ține în priză.</p>
+            <ul class="social">
+              <!-- SOCIAL MEDIA: înlocuiește href="#" cu linkurile reale ale sălii -->
+              <li>
+                <a href="#" aria-label="GeoFitt pe Instagram"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <path d="M17.5 6.5h.01" /></svg
+                ></a>
+              </li>
+              <li>
+                <a href="#" aria-label="GeoFitt pe Facebook"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+                ></a>
+              </li>
+              <li>
+                <a href="#" aria-label="GeoFitt pe TikTok"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5" /></svg
+                ></a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Linkuri rapide</h3>
+            <ul class="footer__links">
+              <li><a href="index.html">Acasă</a></li>
+              <li><a href="despre.html">Despre noi</a></li>
+              <li><a href="abonamente.html">Abonamente</a></li>
+              <li><a href="antrenori.html">Antrenori</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="cont.html">Contul meu</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Program</h3>
+            <!-- PROGRAM DE VERIFICAT -->
+            <ul class="footer__links">
+              <li>Luni – Vineri: 06:00 – 23:00</li>
+              <li>Sâmbătă – Duminică: 08:00 – 21:00</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <!-- DATE DE CONTACT DE VERIFICAT: adresă, telefon, email -->
+            <ul class="footer__links">
+              <li>Strada [Nume], nr. [X], [Oraș]</li>
+              <li><a href="tel:+40700000000">07xx xxx xxx</a></li>
+              <li><a href="mailto:contact@geofitt.ro">contact@geofitt.ro</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© <span data-year>2026</span> GeoFitt. Toate drepturile rezervate.</p>
+          <ul class="footer__legal">
+            <li><a href="politica-confidentialitate.html">Politica de confidențialitate</a></li>
+            <li><a href="politica-confidentialitate.html#termeni">Termeni și condiții</a></li>
+            <li><a href="politica-confidentialitate.html#cookies">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="Înapoi sus">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </svg>
+    </button>
+
+    <script src="js/store.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

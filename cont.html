@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contul meu – Autentificare &amp; Înregistrare clienți | GeoFitt</title>
+    <meta
+      name="description"
+      content="Creează-ți un cont gratuit de client GeoFitt sau autentifică-te pentru a-ți gestiona abonamentul și rezervările la clase."
+    />
+    <meta name="theme-color" content="#FFF6F9" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#continut">Sari la conținut</a>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="GeoFitt – pagina principală"
+          ><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+            <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg
+          ><span>Geo<b>Fitt</b></span></a
+        >
+        <nav class="nav" aria-label="Navigare principală">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="index.html">Acasă</a></li>
+            <li><a class="nav__link" href="despre.html">Despre</a></li>
+            <li><a class="nav__link" href="abonamente.html">Abonamente</a></li>
+            <li><a class="nav__link" href="antrenori.html">Antrenori</a></li>
+            <li><a class="nav__link" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <a class="header__account" href="cont.html" aria-current="page">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Contul meu</span>
+          </a>
+          <a class="btn btn--primary btn--sm header__cta" href="abonamente.html" data-magnetic
+            ><span>Începe acum</span
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <button class="burger" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="meniu-mobil">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Meniu mobil fullscreen -->
+    <div class="mobile-menu" id="meniu-mobil">
+      <nav aria-label="Navigare mobilă">
+        <ul class="mobile-menu__list">
+          <li><a class="mobile-menu__link" href="index.html" style="--i: 0"><small>01</small>Acasă</a></li>
+          <li><a class="mobile-menu__link" href="despre.html" style="--i: 1"><small>02</small>Despre</a></li>
+          <li><a class="mobile-menu__link" href="abonamente.html" style="--i: 2"><small>03</small>Abonamente</a></li>
+          <li><a class="mobile-menu__link" href="antrenori.html" style="--i: 3"><small>04</small>Antrenori</a></li>
+          <li><a class="mobile-menu__link" href="contact.html" style="--i: 4"><small>05</small>Contact</a></li>
+          <li><a class="mobile-menu__link" href="cont.html" style="--i: 5" aria-current="page"><small>06</small>Contul meu</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__foot">
+        <a class="btn btn--primary" href="abonamente.html"
+          ><span>Începe acum</span
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" /></svg
+        ></a>
+        <ul class="social">
+          <li><a href="#" aria-label="GeoFitt pe Instagram"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><path d="M17.5 6.5h.01" /></svg></a></li>
+          <li><a href="#" aria-label="GeoFitt pe Facebook"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></a></li>
+          <li><a href="#" aria-label="GeoFitt pe TikTok"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5" /></svg></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main id="continut">
+      <!-- Hero intern compact -->
+      <section class="page-hero">
+        <div class="hero__bg" data-parallax>
+          <img src="images/galerie/sala-panoramica.jpg" alt="Sala GeoFitt" width="1600" height="900" />
+        </div>
+        <div class="hero__overlay"></div>
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Fir de navigare">
+            <a href="index.html">Acasă</a><span aria-hidden="true">/</span><span>Contul meu</span>
+          </nav>
+          <h1 class="display" data-split>Contul meu <em>GeoFitt</em></h1>
+          <p class="lead">Creează un cont gratuit sau autentifică-te pentru a-ți vedea codul de membru, abonamentul și rezervările la clase.</p>
+        </div>
+      </section>
+
+      <!-- Secțiune Autentificare / Creare cont -->
+      <section class="section" id="client-auth-section">
+        <div class="container client-auth-wrap">
+          <div class="client-card">
+            <div class="client-tabs" role="tablist" aria-label="Autentificare sau creare cont">
+              <button type="button" class="client-tab" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login">Intră în cont</button>
+              <button type="button" class="client-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register">Creează cont</button>
+            </div>
+
+            <div id="auth-feedback" class="client-alert" hidden role="alert"></div>
+
+            <!-- Tab 1: Log-in -->
+            <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+              <form id="client-login-form" class="form" novalidate>
+                <div class="field">
+                  <label for="login-email">Adresă de email</label>
+                  <input id="login-email" type="email" autocomplete="email" placeholder="ex: maria.ionescu@exemplu.ro" required />
+                </div>
+                <div class="field">
+                  <label for="login-password">Parolă</label>
+                  <input id="login-password" type="password" autocomplete="current-password" placeholder="Minim 6 caractere" required />
+                </div>
+                <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center;">
+                  <span>Autentifică-te</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </form>
+              <div class="client-demo-box">
+                <span>Cont demo: <strong>maria.ionescu@exemplu.ro</strong> / <strong>client2026</strong></span>
+                <button type="button" id="btn-fill-client-demo" class="btn btn--ghost btn--sm">Completează demo</button>
+              </div>
+            </div>
+
+            <!-- Tab 2: Creează cont -->
+            <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+              <form id="client-register-form" class="form" novalidate>
+                <div class="field">
+                  <label for="reg-name">Nume complet</label>
+                  <input id="reg-name" type="text" autocomplete="name" placeholder="ex: Andrei Popescu" required />
+                </div>
+                <div class="form__row">
+                  <div class="field">
+                    <label for="reg-email">Email</label>
+                    <input id="reg-email" type="email" autocomplete="email" placeholder="email@exemplu.ro" required />
+                  </div>
+                  <div class="field">
+                    <label for="reg-phone">Telefon</label>
+                    <input id="reg-phone" type="tel" autocomplete="tel" placeholder="07xx xxx xxx" required />
+                  </div>
+                </div>
+                <div class="form__row">
+                  <div class="field">
+                    <label for="reg-password">Parolă (min. 6 caractere)</label>
+                    <input id="reg-password" type="password" autocomplete="new-password" placeholder="••••••" required />
+                  </div>
+                  <div class="field">
+                    <label for="reg-password2">Confirmă parola</label>
+                    <input id="reg-password2" type="password" autocomplete="new-password" placeholder="••••••" required />
+                  </div>
+                </div>
+                <label class="check">
+                  <input id="reg-gdpr" type="checkbox" required />
+                  <span>Sunt de acord cu <a href="politica-confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a> pentru crearea contului meu de membru GeoFitt.</span>
+                </label>
+                <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center;">
+                  <span>Creează cont gratuit</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panou Client autentificat -->
+      <section class="section" id="client-dashboard" hidden>
+        <div class="container client-dash">
+          <div id="dash-feedback" class="client-alert" hidden role="status"></div>
+
+          <div class="client-hero-bar">
+            <div>
+              <span class="client-code-pill">Cod membru: <strong id="cli-code">GF-101</strong></span>
+              <h2 id="cli-welcome" style="margin:10px 0 4px;">Bun venit!</h2>
+              <p class="subtitle" style="margin:0;color:var(--muted);">
+                <span id="cli-email">—</span> · <span id="cli-phone">—</span> · Membru din <span id="cli-join">—</span>
+              </p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn--ghost btn--sm" href="antrenori.html#program-clase">Program complet</a>
+              <button type="button" id="btn-client-logout" class="btn btn--primary btn--sm">Deconectare</button>
+            </div>
+          </div>
+
+          <div class="client-grid-2">
+            <!-- Card Abonament -->
+            <article class="client-card">
+              <h3 style="margin-top:0;">Abonamentul meu</h3>
+              <div id="cli-sub-status" class="client-sub-box"></div>
+              <form id="cli-subscribe-form" class="client-inline-form" style="margin-top:16px;">
+                <label class="sr-only" for="cli-plan-select">Alege abonament</label>
+                <select id="cli-plan-select"></select>
+                <button type="submit" id="btn-cli-subscribe" class="btn btn--primary btn--sm">Activează plan</button>
+              </form>
+            </article>
+
+            <!-- Card Profil -->
+            <article class="client-card">
+              <h3 style="margin-top:0;">Datele mele de contact</h3>
+              <form id="cli-profile-form" class="form" novalidate>
+                <div class="field">
+                  <label for="prof-name">Nume complet</label>
+                  <input id="prof-name" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="prof-phone">Telefon</label>
+                  <input id="prof-phone" type="tel" required />
+                </div>
+                <button type="submit" class="btn btn--ghost btn--sm">Salvează modificările</button>
+              </form>
+            </article>
+          </div>
+
+          <!-- Rezervările mele -->
+          <article class="client-card">
+            <h3 style="margin-top:0;">Rezervările mele la clase</h3>
+            <div id="cli-my-enrollments" class="client-enroll-list"></div>
+          </article>
+
+          <!-- Clase disponibile -->
+          <article class="client-card" id="clase">
+            <h3 style="margin-top:0;">Rezervă loc la o clasă de grup</h3>
+            <p style="color:var(--muted);margin-top:0;">Pentru a rezerva un loc, ai nevoie de un abonament activ la data clasei și locuri disponibile.</p>
+            <div id="cli-classes-list" class="live-grid"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__about">
+            <a class="logo" href="index.html" aria-label="GeoFitt – pagina principală"
+              ><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+                <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg
+              ><span>Geo<b>Fitt</b></span></a
+            >
+            <p>Sală de forță, cardio și clase de grup. Antrenori certificați, echipamente întreținute și o comunitate care te ține în priză.</p>
+            <ul class="social">
+              <li><a href="#" aria-label="GeoFitt pe Instagram"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><path d="M17.5 6.5h.01" /></svg></a></li>
+              <li><a href="#" aria-label="GeoFitt pe Facebook"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></a></li>
+              <li><a href="#" aria-label="GeoFitt pe TikTok"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5" /></svg></a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Linkuri rapide</h3>
+            <ul class="footer__links">
+              <li><a href="index.html">Acasă</a></li>
+              <li><a href="despre.html">Despre noi</a></li>
+              <li><a href="abonamente.html">Abonamente</a></li>
+              <li><a href="antrenori.html">Antrenori</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="cont.html">Contul meu</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Program</h3>
+            <ul class="footer__links">
+              <li>Luni – Vineri: 06:00 – 23:00</li>
+              <li>Sâmbătă – Duminică: 08:00 – 21:00</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul class="footer__links">
+              <li>Strada [Nume], nr. [X], [Oraș]</li>
+              <li><a href="tel:+40700000000">07xx xxx xxx</a></li>
+              <li><a href="mailto:contact@geofitt.ro">contact@geofitt.ro</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© <span data-year>2026</span> GeoFitt. Toate drepturile rezervate.</p>
+          <ul class="footer__legal">
+            <li><a href="politica-confidentialitate.html">Politica de confidențialitate</a></li>
+            <li><a href="politica-confidentialitate.html#termeni">Termeni și condiții</a></li>
+            <li><a href="politica-confidentialitate.html#cookies">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="Înapoi sus">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </svg>
+    </button>
+
+    <script src="js/store.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/client-auth.js" defer></script>
+  </body>
+</html>

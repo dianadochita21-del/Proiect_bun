@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Despre noi – Povestea GeoFitt</title>
+    <meta
+      name="description"
+      content="Povestea GeoFitt: din 2014 antrenăm oameni cu disciplină, comunitate și progres măsurabil. Află ce ne diferențiază și vezi sala."
+    />
+    <meta name="keywords" content="despre GeoFitt, poveste sală fitness, valori, galerie sală, istoric" />
+    <meta name="theme-color" content="#FFF6F9" />
+
+    <!-- Open Graph (previzualizare la distribuire). La publicare, pune URL-uri absolute la og:image și adaugă og:url. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeoFitt" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:title" content="Despre noi – Povestea GeoFitt" />
+    <meta
+      property="og:description"
+      content="Povestea GeoFitt: din 2014 antrenăm oameni cu disciplină, comunitate și progres măsurabil. Află ce ne diferențiază și vezi sala."
+    />
+    <meta property="og:image" content="images/hero/hero-alergare.jpg" />
+
+    <!-- Favicon (placeholder SVG – poate fi înlocuit cu favicon-ul final) -->
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+
+    <!-- Fonturi Google: preconnect + display=swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Marchează că JS e activ (stările ascunse pentru animații se aplică doar atunci) -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#continut">Sari la conținut</a>
+
+    <!-- Preloader -->
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+          <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="preloader__bar"></div>
+    </div>
+
+    <!-- ===== HEADER (identic pe toate paginile) ===== -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="GeoFitt – pagina principală"
+          ><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+            <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg
+          ><span>Geo<b>Fitt</b></span></a
+        >
+        <nav class="nav" aria-label="Navigare principală">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="index.html">Acasă</a></li>
+            <li><a class="nav__link" href="despre.html" aria-current="page">Despre</a></li>
+            <li><a class="nav__link" href="abonamente.html">Abonamente</a></li>
+            <li><a class="nav__link" href="antrenori.html">Antrenori</a></li>
+            <li><a class="nav__link" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <a class="header__account" href="cont.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Contul meu</span>
+          </a>
+          <a class="btn btn--primary btn--sm header__cta" href="abonamente.html" data-magnetic
+          ><span>Începe acum</span
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <button class="burger" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="meniu-mobil">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Meniu mobil fullscreen -->
+    <div class="mobile-menu" id="meniu-mobil">
+      <nav aria-label="Navigare mobilă">
+        <ul class="mobile-menu__list">
+          <li>
+            <a class="mobile-menu__link" href="index.html" style="--i: 0"><small>01</small>Acasă</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="despre.html" style="--i: 1" aria-current="page"><small>02</small>Despre</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="abonamente.html" style="--i: 2"><small>03</small>Abonamente</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="antrenori.html" style="--i: 3"><small>04</small>Antrenori</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="contact.html" style="--i: 4"><small>05</small>Contact</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="cont.html" style="--i: 5"><small>06</small>Contul meu</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__foot">
+        <a class="btn btn--primary" href="abonamente.html"
+          ><span>Începe acum</span
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" /></svg
+        ></a>
+        <ul class="social">
+          <!-- SOCIAL MEDIA: înlocuiește href="#" cu linkurile reale ale sălii -->
+          <li>
+            <a href="#" aria-label="GeoFitt pe Instagram"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <path d="M17.5 6.5h.01" /></svg
+            ></a>
+          </li>
+          <li>
+            <a href="#" aria-label="GeoFitt pe Facebook"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+            ></a>
+          </li>
+          <li>
+            <a href="#" aria-label="GeoFitt pe TikTok"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5" /></svg
+            ></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <main id="continut">
+      <!-- Hero mic -->
+      <section class="page-hero">
+        <div class="hero__bg" data-parallax>
+          <!-- VIDEO în buclă, fără sunet. Pentru alt clip, suprascrie fișierul .mp4 și posterul (-poster.jpg). -->
+          <video
+            class="bg-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="metadata"
+            poster="images/hero/hero-despre-poster.jpg"
+            width="1280"
+            height="720"
+            aria-label="Femeie care ridică o bară olimpică în sală"
+          >
+            <source src="images/hero/hero-despre.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hero__overlay"></div>
+        <div class="hero__lines"></div>
+        <div class="container">
+          <nav class="breadcrumb hero-fade" aria-label="Fir de navigare">
+            <a href="index.html">Acasă</a><span aria-hidden="true">/</span><span>Despre</span>
+          </nav>
+          <h1 class="page-hero__title split">
+            <span class="w"><span style="--i: 0">Povestea</span></span
+            ><br /><span class="w"><span class="accent" style="--i: 1">GeoFitt</span></span>
+          </h1>
+          <p class="page-hero__sub hero-fade" style="--d: 150">
+            Am pornit în 2014 cu o sală mică și o promisiune mare: nimeni nu se antrenează la întâmplare. Promisiunea a rămas, sala a crescut.
+          </p>
+        </div>
+      </section>
+
+      <!-- Misiune, viziune, valori -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Ce ne ghidează</span>
+            <h2 class="title">Trei lucruri la care nu renunțăm.</h2>
+          </div>
+          <div class="grid grid--3" data-stagger="110">
+            <article class="card" data-reveal data-tilt>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="6" />
+                  <circle cx="12" cy="12" r="2" />
+                </svg>
+              </div>
+              <h3>Disciplină</h3>
+              <p>
+                Misiunea noastră e să te ajutăm să vii constant. Motivația trece; un program clar și un antrenor care te așteaptă te aduc în sală și în zilele
+                proaste.
+              </p>
+            </article>
+            <article class="card" data-reveal data-tilt>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3>Comunitate</h3>
+              <p>Vrem o sală în care oamenii se cunosc pe nume. Te antrenezi mai bine când cineva observă că ai lipsit o săptămână.</p>
+            </article>
+            <article class="card" data-reveal data-tilt>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m22 7-8.5 8.5-5-5L2 17" />
+                  <path d="M16 7h6v6" />
+                </svg>
+              </div>
+              <h3>Progres</h3>
+              <p>Măsurăm tot ce contează: greutăți, timpi, circumferințe. Ce se măsoară se îmbunătățește, iar tu vezi negru pe alb unde ai ajuns.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>FORȚĂ</span><i>•</i><span>DISCIPLINĂ</span><i>•</i><span>REZULTATE</span><i>•</i><span>COMUNITATE</span><i>•</i><span>PROGRES</span><i>•</i
+            ><span>ENERGIE</span><i>•</i>
+          </div>
+          <div class="marquee__group">
+            <span>FORȚĂ</span><i>•</i><span>DISCIPLINĂ</span><i>•</i><span>REZULTATE</span><i>•</i><span>COMUNITATE</span><i>•</i><span>PROGRES</span><i>•</i
+            ><span>ENERGIE</span><i>•</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Istoric – timeline (ETAPE PLACEHOLDER, ușor de modificat) -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head section-head--center" data-reveal>
+            <span class="eyebrow">Istoric</span>
+            <h2 class="title">De la zece aparate la o comunitate.</h2>
+          </div>
+          <ol class="timeline">
+            <li class="timeline__line" aria-hidden="true"><span class="timeline__progress"></span></li>
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__year">2014</span>
+              <h3>Deschidem prima sală</h3>
+              <p>O sală de 300 m², zece aparate și o idee simplă: fiecare om care intră pe ușă pleacă cu un plan, nu doar cu un abonament.</p>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__year">2017</span>
+              <h3>Ne extindem</h3>
+              <p>Dublăm suprafața, aducem rack-uri și platforme de haltere și deschidem primul studio pentru clase de grup.</p>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__year">2020</span>
+              <h3>Zona funcțională</h3>
+              <p>Amenajăm zona cu gazon sintetic, kettlebell-uri și TRX. Antrenamentele ies din tiparul „aparat după aparat”.</p>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <span class="timeline__year">2024</span>
+              <h3>Aplicație și clase noi</h3>
+              <p>Lansăm rezervările online pentru clase și adăugăm Pilates și sesiuni de mobilitate în orar.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Bandă video: crește la scroll (initScrollFx) -->
+      <section class="section section--tight" aria-label="Mișcarea e limbajul nostru.">
+        <div class="video-band" data-video-band>
+          <video
+            class="bg-video"
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="none"
+            poster="images/video/band-clasa-poster.jpg"
+            width="960"
+            height="540"
+            aria-label="Clasă de yoga într-un studio luminos"
+          >
+            <source src="images/video/band-clasa.mp4" type="video/mp4" />
+          </video>
+          <div class="video-band__overlay"></div>
+          <div class="video-band__content" data-reveal>
+            <span class="eyebrow">Filozofia noastră</span>
+            <h2 class="title">Mișcarea e limbajul nostru.</h2>
+            <p>Nu contează de unde pornești. Contează că vii, că revii și că pleci de fiecare dată puțin mai puternică.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Galerie de spații -->
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Galerie</span>
+            <h2 class="title">Aruncă o privire înăuntru.</h2>
+            <p class="lead">Apasă pe o imagine ca să o vezi mărită.</p>
+          </div>
+          <!-- GALERIE: imagini ilustrative – înlocuiește-le cu fotografii reale ale sălii -->
+          <div class="gallery" data-stagger="70">
+            <a
+              class="gallery__item gallery__item--wide"
+              href="images/galerie/sala-panoramica.jpg"
+              data-lightbox
+              data-caption="Vedere de ansamblu a sălii"
+              data-reveal
+            >
+              <img
+                src="images/galerie/sala-panoramica.jpg"
+                alt="Vedere panoramică a sălii GeoFitt, cu aparate și lumini lime"
+                loading="lazy"
+                width="640"
+                height="480"
+              />
+            </a>
+            <div class="gallery__item gallery__item--video" data-reveal>
+              <video
+                class="bg-video"
+                muted
+                loop
+                playsinline
+                disablepictureinpicture
+                disableremoteplayback
+                preload="none"
+                poster="images/video/reel-pilates-poster.jpg"
+                width="540"
+                height="960"
+                aria-label="Pilates"
+              >
+                <source src="images/video/reel-pilates.mp4" type="video/mp4" /></video
+              ><span class="gallery__tag">Pilates</span>
+            </div>
+            <a
+              class="gallery__item gallery__item--tall"
+              href="images/galerie/detaliu-gantere.jpg"
+              data-lightbox
+              data-caption="Concentrare înainte de ridicare"
+              data-reveal
+            >
+              <img src="images/galerie/detaliu-gantere.jpg" alt="Mâini cu magneziu care prind o bară olimpică" loading="lazy" width="640" height="480" />
+            </a>
+            <a class="gallery__item gallery__item--wide" href="images/facilitati/cardio-zona.jpg" data-lightbox data-caption="Zona cardio" data-reveal>
+              <img src="images/facilitati/cardio-zona.jpg" alt="Șir de benzi de alergat și biciclete în zona cardio" loading="lazy" width="640" height="480" />
+            </a>
+            <a class="gallery__item gallery__item--sq" href="images/facilitati/functional-zona.jpg" data-lightbox data-caption="Zona funcțională" data-reveal>
+              <img
+                src="images/facilitati/functional-zona.jpg"
+                alt="Sportiv care lucrează cu kettlebell în zona funcțională"
+                loading="lazy"
+                width="640"
+                height="480"
+              />
+            </a>
+            <div class="gallery__item gallery__item--video" data-reveal>
+              <video
+                class="bg-video"
+                muted
+                loop
+                playsinline
+                disablepictureinpicture
+                disableremoteplayback
+                preload="none"
+                poster="images/video/reel-forta-poster.jpg"
+                width="540"
+                height="960"
+                aria-label="Forță"
+              >
+                <source src="images/video/reel-forta.mp4" type="video/mp4" /></video
+              ><span class="gallery__tag">Forță</span>
+            </div>
+            <a
+              class="gallery__item gallery__item--wide"
+              href="images/galerie/antrenament-echipa.jpg"
+              data-lightbox
+              data-caption="Antrenament în echipă"
+              data-reveal
+            >
+              <img
+                src="images/galerie/antrenament-echipa.jpg"
+                alt="Membri care se antrenează împreună cu frânghii și cutii pliometrice"
+                loading="lazy"
+                width="640"
+                height="480"
+              />
+            </a>
+            <a class="gallery__item gallery__item--sq" href="images/facilitati/clase-grup.jpg" data-lightbox data-caption="Clasă de HIIT" data-reveal>
+              <img src="images/facilitati/clase-grup.jpg" alt="Clasă de grup în studioul GeoFitt" loading="lazy" width="640" height="480" />
+            </a>
+            <div class="gallery__item gallery__item--video" data-reveal>
+              <video
+                class="bg-video"
+                muted
+                loop
+                playsinline
+                disablepictureinpicture
+                disableremoteplayback
+                preload="none"
+                poster="images/video/reel-yoga-poster.jpg"
+                width="540"
+                height="960"
+                aria-label="Yoga"
+              >
+                <source src="images/video/reel-yoga.mp4" type="video/mp4" /></video
+              ><span class="gallery__tag">Yoga</span>
+            </div>
+            <a class="gallery__item gallery__item--wide" href="images/facilitati/vestiar-sauna.jpg" data-lightbox data-caption="Vestiar și saună" data-reveal>
+              <img src="images/facilitati/vestiar-sauna.jpg" alt="Vestiar premium cu dulapuri din lemn și saună" loading="lazy" width="640" height="480" />
+            </a>
+            <a class="gallery__item gallery__item--tall" href="images/facilitati/forta-zona.jpg" data-lightbox data-caption="Zona de forță" data-reveal>
+              <img src="images/facilitati/forta-zona.jpg" alt="Rack-uri și gantere în zona de forță" loading="lazy" width="640" height="480" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ce ne diferențiază -->
+      <section class="section">
+        <div class="container split-2">
+          <div data-reveal="left">
+            <span class="eyebrow">De ce GeoFitt</span>
+            <h2 class="title">Ce ne diferențiază.</h2>
+            <p class="lead">Aparate găsești în orice sală. Diferența o fac lucrurile mici, făcute consecvent, în fiecare zi.</p>
+            <div class="media-wrap" style="margin-top: 36px">
+              <figure class="media media--arch" data-reveal="clip">
+                <!-- VIDEO în buclă, fără sunet. Pentru alt clip, suprascrie fișierul .mp4 și posterul (-poster.jpg). -->
+                <video
+                  class="bg-video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  disablepictureinpicture
+                  disableremoteplayback
+                  preload="metadata"
+                  poster="images/galerie/antrenament-franghii-poster.jpg"
+                  width="960"
+                  height="540"
+                  aria-label="Sportiv care lucrează cu frânghiile de antrenament"
+                >
+                  <source src="images/galerie/antrenament-franghii.mp4" type="video/mp4" />
+                </video>
+              </figure>
+            </div>
+          </div>
+          <ul class="diff-list" data-stagger="110">
+            <li class="diff" data-reveal>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="m16 11 2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <h3>Nu ești lăsat singur</h3>
+                <p>Fiecare membru nou face o evaluare și primește un program de pornire. După patru săptămâni îl revizuim împreună.</p>
+              </div>
+            </li>
+            <li class="diff" data-reveal>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+              </div>
+              <div>
+                <h3>Echipamente întreținute</h3>
+                <p>Verificăm aparatele săptămânal și înlocuim cablurile și tapițeria înainte să cedeze, nu după.</p>
+              </div>
+            </li>
+            <li class="diff" data-reveal>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <div>
+                <h3>Grupe mici la clase</h3>
+                <p>Limităm locurile la fiecare clasă, ca instructorul să poată corecta execuția fiecărui participant.</p>
+              </div>
+            </li>
+            <li class="diff" data-reveal>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Atmosferă fără aroganță</h3>
+                <p>Aici se antrenează începători lângă sportivi cu 10 ani de experiență. Regula casei: ne salutăm și ne punem greutățile la loc.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CTA final -->
+      <section class="section">
+        <div class="container">
+          <div class="cta" data-reveal>
+            <video
+              class="bg-video cta__video"
+              muted
+              loop
+              playsinline
+              disablepictureinpicture
+              disableremoteplayback
+              preload="none"
+              poster="images/video/cta-studio-poster.jpg"
+              width="960"
+              height="540"
+              aria-hidden="true"
+            >
+              <source src="images/video/cta-studio.mp4" type="video/mp4" />
+            </video>
+            <h2>Vino să ne cunoști.</h2>
+            <p>Cel mai simplu mod de a afla dacă GeoFitt ți se potrivește e să faci un antrenament aici. Primul e din partea noastră.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="contact.html?subiect=proba" data-magnetic
+                ><span>Programează o vizită</span
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER (identic pe toate paginile) ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__about">
+            <a class="logo" href="index.html" aria-label="GeoFitt – pagina principală"
+              ><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+                <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                  d="M28.4 33 32 15h7.4M30.4 24.2h5.6"
+                  fill="none"
+                  stroke="#0F0A12"
+                  stroke-width="3.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              ><span>Geo<b>Fitt</b></span></a
+            >
+            <p>Sală de forță, cardio și clase de grup. Antrenori certificați, echipamente întreținute și o comunitate care te ține în priză.</p>
+            <ul class="social">
+              <!-- SOCIAL MEDIA: înlocuiește href="#" cu linkurile reale ale sălii -->
+              <li>
+                <a href="#" aria-label="GeoFitt pe Instagram"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <path d="M17.5 6.5h.01" /></svg
+                ></a>
+              </li>
+              <li>
+                <a href="#" aria-label="GeoFitt pe Facebook"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+                ></a>
+              </li>
+              <li>
+                <a href="#" aria-label="GeoFitt pe TikTok"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5" /></svg
+                ></a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Linkuri rapide</h3>
+            <ul class="footer__links">
+              <li><a href="index.html">Acasă</a></li>
+              <li><a href="despre.html">Despre noi</a></li>
+              <li><a href="abonamente.html">Abonamente</a></li>
+              <li><a href="antrenori.html">Antrenori</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="cont.html">Contul meu</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Program</h3>
+            <!-- PROGRAM DE VERIFICAT -->
+            <ul class="footer__links">
+              <li>Luni – Vineri: 06:00 – 23:00</li>
+              <li>Sâmbătă – Duminică: 08:00 – 21:00</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <!-- DATE DE CONTACT DE VERIFICAT: adresă, telefon, email -->
+            <ul class="footer__links">
+              <li>Strada [Nume], nr. [X], [Oraș]</li>
+              <li><a href="tel:+40700000000">07xx xxx xxx</a></li>
+              <li><a href="mailto:contact@geofitt.ro">contact@geofitt.ro</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© <span data-year>2026</span> GeoFitt. Toate drepturile rezervate.</p>
+          <ul class="footer__legal">
+            <li><a href="politica-confidentialitate.html">Politica de confidențialitate</a></li>
+            <li><a href="politica-confidentialitate.html#termeni">Termeni și condiții</a></li>
+            <li><a href="politica-confidentialitate.html#cookies">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="Înapoi sus">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </svg>
+    </button>
+
+    <script src="js/store.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GeoFitt Admin – Platformă de administrare sală</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#FFF6F9" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+    <script src="js/store.js" defer></script>
+    <script src="js/admin.js" defer></script>
+  </head>
+  <body>
+    <!-- Zona globală de notificări (succes / eroare) -->
+    <div class="toast-area" id="toast-area" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ===== 1. ECRAN DE AUTENTIFICARE ADMINISTRATOR ===== -->
+    <section class="auth-screen" id="auth-screen" aria-labelledby="auth-title">
+      <div class="auth-card">
+        <div class="brand">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+            <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Geo<b>Fitt</b></span>
+          <small>Admin</small>
+        </div>
+        <h1 id="auth-title">Platformă de administrare</h1>
+        <p>Autentifică-te pentru a gestiona membri, abonamente, instructori, clase și înscrieri.</p>
+
+        <div class="auth-demo">
+          <div>
+            <strong>Acces demo:</strong> <code>admin</code> / <code>geofitt2026</code>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="fill-demo-auth">Completează</button>
+        </div>
+
+        <form class="form-grid" id="auth-form" style="margin-top: 18px" novalidate>
+          <div class="field">
+            <label for="auth-user">Utilizator</label>
+            <input id="auth-user" name="user" type="text" autocomplete="username" placeholder="admin" required />
+          </div>
+          <div class="field">
+            <label for="auth-pass">Parolă</label>
+            <input id="auth-pass" name="pass" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          </div>
+          <div class="auth-error" id="auth-error" hidden role="alert"></div>
+          <button type="submit" class="btn btn--primary btn--block">Intră în panoul de administrare</button>
+        </form>
+
+        <p class="auth-foot">
+          Zonă separată de site-ul public · <a href="index.html">Înapoi la GeoFitt</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 2. PLATFORMA DE ADMINISTRARE ===== -->
+    <div class="admin-shell" id="admin-shell" hidden>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <!-- Meniu lateral -->
+      <aside class="sidebar" id="sidebar" aria-label="Meniu administrativ">
+        <div class="sidebar__head">
+          <div class="brand">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+              <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Geo<b>Fitt</b></span>
+            <small>Admin</small>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm sidebar__close" id="sidebar-close" aria-label="Închide meniul">✕</button>
+        </div>
+
+        <nav class="nav" aria-label="Secțiuni administrare">
+          <button type="button" class="nav__item is-active" data-tab="dashboard">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" /></svg>
+            <span>Statistici & Panou</span>
+          </button>
+          <button type="button" class="nav__item" data-tab="membri">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            <span>Membri</span>
+            <span class="nav__badge" id="badge-membri">0</span>
+          </button>
+          <button type="button" class="nav__item" data-tab="abonamente">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></svg>
+            <span>Abonamente</span>
+            <span class="nav__badge" id="badge-abonamente">0</span>
+          </button>
+          <button type="button" class="nav__item" data-tab="instructori">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" /></svg>
+            <span>Instructori</span>
+            <span class="nav__badge" id="badge-instructori">0</span>
+          </button>
+          <button type="button" class="nav__item" data-tab="clase">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+            <span>Clase & Program</span>
+            <span class="nav__badge" id="badge-clase">0</span>
+          </button>
+          <button type="button" class="nav__item" data-tab="inscrieri">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+            <span>Înscrieri</span>
+            <span class="nav__badge" id="badge-inscrieri">0</span>
+          </button>
+          <button type="button" class="nav__item" data-tab="algoritmi">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+            <span>Algoritmi & Schemă</span>
+          </button>
+        </nav>
+
+        <div class="sidebar__foot">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-reset-demo">Resetează date demo</button>
+          <a class="btn btn--ghost btn--sm" href="index.html" target="_blank" rel="noopener">Deschide site-ul public ↗</a>
+          <button type="button" class="btn btn--danger btn--sm" id="btn-logout">Deconectare</button>
+        </div>
+      </aside>
+
+      <!-- Zona principală -->
+      <div class="main-col">
+        <header class="topbar">
+          <div class="topbar__left">
+            <button type="button" class="btn btn--ghost btn--sm topbar__burger" id="topbar-burger" aria-label="Deschide meniul">☰ Meniu</button>
+            <h1 class="topbar__title" id="view-title">Statistici & Panou general</h1>
+          </div>
+          <div class="topbar__meta">
+            <span class="pill pill--live">Sincronizat cu site-ul public</span>
+            <span class="pill" id="today-pill">Data: —</span>
+          </div>
+        </header>
+
+        <main class="content">
+          <div id="inline-feedback" hidden></div>
+
+          <!-- ===== TAB 1: STATISTICĂ & PANOU (4.7) ===== -->
+          <section id="tab-dashboard" class="tab-view">
+            <div class="panel__head" style="margin-bottom:14px">
+              <div><p class="panel__sub">Indicatori calculați în timp real la data curentă</p></div>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-print-report">Tipărește raport</button>
+            </div>
+            <div class="grid-kpi" id="kpi-grid"></div>
+
+            <div class="grid-2">
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2>Clasa cu cele mai multe înscrieri</h2>
+                    <p class="panel__sub">Algoritm I: identificare dinamică din clasele active</p>
+                  </div>
+                </div>
+                <div id="top-class-box"></div>
+              </article>
+
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2>Abonamente apropiate de expirare</h2>
+                    <p class="panel__sub">Expiră în următoarele 7 zile</p>
+                  </div>
+                </div>
+                <div id="expiring-box"></div>
+              </article>
+            </div>
+
+            <article class="panel">
+              <div class="panel__head">
+                <div>
+                  <h2>Grad de ocupare pe fiecare clasă programată</h2>
+                  <p class="panel__sub">Calculat cu formula: înscrieri_confirmate / capacitate × 100 (capacitate &gt; 0)</p>
+                </div>
+              </div>
+              <div id="occupancy-table-box"></div>
+            </article>
+          </section>
+
+          <!-- ===== TAB 2: MEMBRI (4.1) ===== -->
+          <section id="tab-membri" class="tab-view" hidden>
+            <div class="split-2">
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2 id="member-form-title">Adaugă membru nou</h2>
+                    <p class="panel__sub">Codul unic identifică membrul în sală și la clase</p>
+                  </div>
+                </div>
+                <form class="form-grid" id="member-form" novalidate>
+                  <input type="hidden" id="mem-id" />
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="mem-code">Cod unic *</label>
+                      <input id="mem-code" type="text" placeholder="ex: GF-111" required maxlength="20" />
+                    </div>
+                    <div class="field">
+                      <label for="mem-join">Data înscrierii *</label>
+                      <input id="mem-join" type="date" required />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="mem-name">Nume complet *</label>
+                    <input id="mem-name" type="text" placeholder="ex: Ioana Vasilescu" required maxlength="80" />
+                  </div>
+                  <div class="field">
+                    <label for="mem-contact">Contact (telefon / email) *</label>
+                    <input id="mem-contact" type="text" placeholder="ex: 0740 123 456" required maxlength="80" />
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn--primary" id="member-submit-btn">Salvează membrul</button>
+                    <button type="button" class="btn btn--ghost" id="member-cancel-btn" hidden>Anulează editarea</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2>Evidență membri</h2>
+                    <p class="panel__sub">Căutare după cod sau nume (Algoritm A) și sortare (Algoritm B)</p>
+                  </div>
+                </div>
+                <div class="toolbar">
+                  <input type="search" id="mem-search" placeholder="Caută după cod (ex: GF-101) sau nume…" aria-label="Caută membru" />
+                  <button type="button" class="btn btn--ghost btn--sm" id="btn-export-members">Export CSV</button>
+                  <select id="mem-sort" aria-label="Sortare membri">
+                    <option value="name-asc">Sortare: Nume (A–Z)</option>
+                    <option value="name-desc">Sortare: Nume (Z–A)</option>
+                    <option value="code-asc">Sortare: Cod (crescător)</option>
+                    <option value="joinDate-desc">Sortare: Data înscrierii (recent)</option>
+                  </select>
+                </div>
+                <div id="members-table-box"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ===== TAB 3: ABONAMENTE (4.2) ===== -->
+          <section id="tab-abonamente" class="tab-view" hidden>
+            <div class="grid-2" style="margin-bottom: 20px">
+              <!-- Definire tipuri abonamente -->
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2 id="plan-form-title">Definește tip de abonament</h2>
+                    <p class="panel__sub">Modificările la Start / Pro / Elite / Student se reflectă pe site</p>
+                  </div>
+                </div>
+                <form class="form-grid" id="plan-form" novalidate>
+                  <input type="hidden" id="plan-id" />
+                  <div class="field">
+                    <label for="plan-name">Denumire abonament *</label>
+                    <input id="plan-name" type="text" placeholder="ex: Pro, Elite, Weekend" required maxlength="50" />
+                  </div>
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="plan-price">Preț (lei) *</label>
+                      <input id="plan-price" type="number" min="1" step="1" placeholder="219" required />
+                    </div>
+                    <div class="field">
+                      <label for="plan-duration">Durată (zile, &gt; 0) *</label>
+                      <input id="plan-duration" type="number" min="1" step="1" placeholder="30" required />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="plan-desc">Beneficii / descriere scurtă</label>
+                    <input id="plan-desc" type="text" placeholder="ex: Acces complet + 4 clase/lună" maxlength="140" />
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn--primary" id="plan-submit-btn">Salvează tipul</button>
+                    <button type="button" class="btn btn--ghost" id="plan-cancel-btn" hidden>Anulează</button>
+                  </div>
+                </form>
+                <div id="plans-list-box" style="margin-top: 16px"></div>
+              </article>
+
+              <!-- Atribuire abonament unui membru -->
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2>Atribuie abonament unui membru</h2>
+                    <p class="panel__sub">Algoritm D: calculează automat data de expirare</p>
+                  </div>
+                </div>
+                <form class="form-grid" id="assign-sub-form" novalidate>
+                  <div class="field">
+                    <label for="sub-member">Membru *</label>
+                    <select id="sub-member" required></select>
+                  </div>
+                  <div class="field">
+                    <label for="sub-plan">Tip abonament *</label>
+                    <select id="sub-plan" required></select>
+                  </div>
+                  <div class="field">
+                    <label for="sub-start">Data de început *</label>
+                    <input id="sub-start" type="date" required />
+                  </div>
+                  <div class="calc-box" id="sub-preview-box">
+                    Data expirării estimată: <strong id="sub-end-preview">—</strong>
+                  </div>
+                  <button type="submit" class="btn btn--primary">Atribuie abonamentul</button>
+                </form>
+              </article>
+            </div>
+
+            <!-- Listă abonamente atribuite + filtru stare -->
+            <article class="panel">
+              <div class="panel__head">
+                <div>
+                  <h2>Abonamente atribuite & stare la data curentă</h2>
+                  <p class="panel__sub">Algoritm C: filtrare după intervalul de valabilitate (activ, apropiat de expirare ≤ 7 zile, expirat)</p>
+                </div>
+              </div>
+              <div class="toolbar">
+                <input type="search" id="sub-search" placeholder="Caută după cod membru, nume sau tip abonament…" aria-label="Caută abonament" />
+                <select id="sub-status-filter" aria-label="Filtrează după stare">
+                  <option value="toate">Stare: Toate</option>
+                  <option value="active_all">Active (inclusiv apropiate)</option>
+                  <option value="activ">Doar Active (&gt; 7 zile)</option>
+                  <option value="apropiat">Apropiate de expirare (≤ 7 zile)</option>
+                  <option value="expirat">Expirate</option>
+                </select>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-export-subs">Export CSV</button>
+                <select id="sub-sort" aria-label="Sortare abonamente">
+                  <option value="end-asc">Sortare: Expiră curând</option>
+                  <option value="end-desc">Sortare: Expiră mai târziu</option>
+                  <option value="name-asc">Sortare: Nume membru (A–Z)</option>
+                </select>
+              </div>
+              <div id="subs-table-box"></div>
+            </article>
+          </section>
+
+          <!-- ===== TAB 4: INSTRUCTORI (4.3) ===== -->
+          <section id="tab-instructori" class="tab-view" hidden>
+            <div class="split-2">
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2 id="inst-form-title">Adaugă instructor</h2>
+                    <p class="panel__sub">Definește activitățile pe care le poate coordona</p>
+                  </div>
+                </div>
+                <form class="form-grid" id="inst-form" novalidate>
+                  <input type="hidden" id="inst-id" />
+                  <div class="field">
+                    <label for="inst-name">Nume instructor *</label>
+                    <input id="inst-name" type="text" placeholder="ex: Elena Radu" required maxlength="80" />
+                  </div>
+                  <div class="field">
+                    <label for="inst-role">Specializare / rol *</label>
+                    <input id="inst-role" type="text" placeholder="ex: Pilates & Mobilitate" required maxlength="80" />
+                  </div>
+                  <div class="field">
+                    <label for="inst-contact">Contact (email / telefon)</label>
+                    <input id="inst-contact" type="text" placeholder="ex: elena.radu@geofitt.ro" maxlength="80" />
+                  </div>
+                  <div class="field">
+                    <label>Activități coordonate *</label>
+                    <div class="check-grid" id="inst-activities-checks">
+                      <label class="check-chip"><input type="checkbox" value="Forță" /> Forță</label>
+                      <label class="check-chip"><input type="checkbox" value="Cardio" /> Cardio</label>
+                      <label class="check-chip"><input type="checkbox" value="HIIT" /> HIIT</label>
+                      <label class="check-chip"><input type="checkbox" value="Spinning" /> Spinning</label>
+                      <label class="check-chip"><input type="checkbox" value="Yoga" /> Yoga</label>
+                      <label class="check-chip"><input type="checkbox" value="Pilates" /> Pilates</label>
+                      <label class="check-chip"><input type="checkbox" value="Mobilitate" /> Mobilitate</label>
+                      <label class="check-chip"><input type="checkbox" value="Funcțional" /> Funcțional</label>
+                      <label class="check-chip"><input type="checkbox" value="Recuperare" /> Recuperare</label>
+                      <label class="check-chip"><input type="checkbox" value="Condiționare" /> Condiționare</label>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="inst-extra-act">Altă activitate (opțional, separate prin virgulă)</label>
+                    <input id="inst-extra-act" type="text" placeholder="ex: Stretching, Zumba" />
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn--primary" id="inst-submit-btn">Salvează instructorul</button>
+                    <button type="button" class="btn btn--ghost" id="inst-cancel-btn" hidden>Anulează</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2>Instructori & activități coordonate</h2>
+                    <p class="panel__sub">Evidența echipei și filtrare după activitate</p>
+                  </div>
+                </div>
+                <div class="toolbar">
+                  <input type="search" id="inst-search" placeholder="Caută instructor…" aria-label="Caută instructor" />
+                  <select id="inst-act-filter" aria-label="Filtrează după activitate">
+                    <option value="">Toate activitățile</option>
+                  </select>
+                </div>
+                <div id="instructors-table-box"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ===== TAB 5: CLASE & PROGRAM (4.4, 4.6) ===== -->
+          <section id="tab-clase" class="tab-view" hidden>
+            <div class="split-2">
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2 id="class-form-title">Programează o clasă nouă</h2>
+                    <p class="panel__sub">Algoritm G: blochează automat suprapunerile aceluiași instructor</p>
+                  </div>
+                </div>
+                <form class="form-grid" id="class-form" novalidate>
+                  <input type="hidden" id="cls-id" />
+                  <div class="field">
+                    <label for="cls-activity">Tip / Activitate *</label>
+                    <input id="cls-activity" list="activity-suggestions" type="text" placeholder="ex: Pilates Reformer, HIIT Burn" required maxlength="60" />
+                    <datalist id="activity-suggestions"></datalist>
+                  </div>
+                  <div class="field">
+                    <label for="cls-instructor">Instructor *</label>
+                    <select id="cls-instructor" required></select>
+                    <span class="field__hint" id="cls-inst-hint"></span>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="cls-date">Dată *</label>
+                      <input id="cls-date" type="date" required />
+                    </div>
+                    <div class="field">
+                      <label for="cls-start">Oră de început *</label>
+                      <input id="cls-start" type="time" value="18:00" required />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="cls-duration">Durată (minute, &gt; 0) *</label>
+                      <input id="cls-duration" type="number" min="1" max="300" value="50" required />
+                    </div>
+                    <div class="field">
+                      <label for="cls-capacity">Capacitate maximă (&gt; 0) *</label>
+                      <input id="cls-capacity" type="number" min="1" max="200" value="12" required />
+                    </div>
+                  </div>
+                  <div class="calc-box">
+                    Interval orar rezultat: <strong id="cls-interval-preview">18:00 – 18:50</strong>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn--primary" id="class-submit-btn">Salvează clasa</button>
+                    <button type="button" class="btn btn--ghost" id="class-cancel-btn" hidden>Anulează editarea</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2>Program clase (sortat după dată și oră)</h2>
+                    <p class="panel__sub">Modificările se reflectă automat și în programul public de pe site</p>
+                  </div>
+                  <div class="subtabs" role="tablist" aria-label="Mod afișare program">
+                    <button type="button" class="subtab is-active" data-cls-view="days">Pe zile</button>
+                    <button type="button" class="subtab" data-cls-view="table">Tabel</button>
+                  </div>
+                </div>
+                <div class="toolbar">
+                  <select id="cls-filter-inst" aria-label="Filtrează după instructor">
+                    <option value="">Toți instructorii</option>
+                  </select>
+                  <select id="cls-filter-act" aria-label="Filtrează după activitate">
+                    <option value="">Toate activitățile</option>
+                  </select>
+                  <select id="cls-filter-status" aria-label="Filtrează după stare">
+                    <option value="toate">Stare: Toate</option>
+                    <option value="programata">Doar Programate</option>
+                    <option value="anulata">Doar Anulate</option>
+                  </select>
+                </div>
+                <div id="classes-list-box"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ===== TAB 6: ÎNSCRIERI LA CLASE (4.5) ===== -->
+          <section id="tab-inscrieri" class="tab-view" hidden>
+            <div class="split-2">
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2>Înscrie membru la o clasă</h2>
+                    <p class="panel__sub">Verifică abonament valabil, duplicate (F), capacitate (E) și clasă neanulată</p>
+                  </div>
+                </div>
+                <form class="form-grid" id="enroll-form" novalidate>
+                  <div class="field">
+                    <label for="enr-class">Selectează clasa *</label>
+                    <select id="enr-class" required></select>
+                  </div>
+                  <div class="calc-box" id="enr-class-summary">—</div>
+                  <div class="field">
+                    <label for="enr-member">Selectează membrul *</label>
+                    <select id="enr-member" required></select>
+                  </div>
+                  <div class="field">
+                    <label for="enr-code-quick">Sau introdu direct codul unic al membrului</label>
+                    <input id="enr-code-quick" type="text" placeholder="ex: GF-101 (opțional, suprascrie selecția)" />
+                  </div>
+                  <button type="submit" class="btn btn--primary" id="enr-submit-btn">Înscrie la clasă</button>
+                </form>
+              </article>
+
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2 id="enr-participants-title">Lista participanților</h2>
+                    <p class="panel__sub" id="enr-participants-sub">Selectează o clasă pentru a vedea și retrage participanți</p>
+                  </div>
+                </div>
+                <div class="toolbar">
+                  <button type="button" class="btn btn--ghost btn--sm" id="btn-export-enr">Export CSV</button>
+                  <input type="search" id="enr-search" placeholder="Filtrează participanții după cod sau nume…" aria-label="Caută participant" />
+                </div>
+                <div id="enr-participants-box"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ===== TAB 7: ALGORITMI, PSEUDOCOD & SCHEMĂ LOGICĂ (Cerința 6) ===== -->
+          <section id="tab-algoritmi" class="tab-view" hidden>
+            <div class="algo-grid">
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2>Schemă logică: Înscrierea unui membru la o clasă (Algoritmii E, F și Regula 7)</h2>
+                    <p class="panel__sub">Flux complet de validare: existență, clasă anulată, abonament valabil la data clasei, duplicat și locuri libere</p>
+                  </div>
+                </div>
+                <div class="sim-box">
+                  <div class="sim-controls">
+                    <select id="sim-class" aria-label="Clasă pentru simulare"></select>
+                    <select id="sim-member" aria-label="Membru pentru simulare"></select>
+                    <button type="button" class="btn btn--primary btn--sm" id="btn-run-sim">Simulează pas cu pas</button>
+                  </div>
+                  <div class="sim-steps" id="sim-steps" hidden></div>
+                </div>
+                <div class="flowchart-wrap">
+                  <svg class="flowchart-svg" viewBox="0 0 760 880" role="img" aria-label="Schemă logică pentru algoritmul de înscriere la clasă">
+                    <defs>
+                      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#24102A" />
+                      </marker>
+                      <linearGradient id="fcGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FF6FA8" />
+                        <stop offset="100%" stop-color="#8E5BE8" />
+                      </linearGradient>
+                    </defs>
+
+                    <style>
+                      .fc-node { fill: #FFFFFF; stroke: #24102A; stroke-width: 1.8; }
+                      .fc-start { fill: url(#fcGrad); stroke: none; }
+                      .fc-dec { fill: #FFF6F9; stroke: #D6337C; stroke-width: 2; }
+                      .fc-err { fill: #FEE2E2; stroke: #B91C1C; stroke-width: 1.8; }
+                      .fc-ok { fill: #DCFCE7; stroke: #15803D; stroke-width: 1.8; }
+                      .fc-txt { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; fill: #24102A; text-anchor: middle; dominant-baseline: central; }
+                      .fc-w { fill: #FFFFFF; }
+                      .fc-lbl { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; fill: #6F5870; }
+                      .fc-line { fill: none; stroke: #24102A; stroke-width: 1.8; marker-end: url(#arr); }
+                    </style>
+
+                    <!-- START -->
+                    <rect x="200" y="16" width="160" height="42" rx="21" class="fc-start" />
+                    <text x="280" y="37" class="fc-txt fc-w">START</text>
+                    <path d="M280 58 V84" class="fc-line" />
+
+                    <!-- CITIRE DATE -->
+                    <polygon points="150,84 430,84 410,130 130,130" class="fc-node" />
+                    <text x="280" y="107" class="fc-txt">Citește idClasă, codMembru</text>
+                    <path d="M280 130 V158" class="fc-line" />
+
+                    <!-- DECIZIE 1: Există clasa și membrul? -->
+                    <polygon points="280,158 415,204 280,250 145,204" class="fc-dec" />
+                    <text x="280" y="198" class="fc-txt">Clasa și membrul</text>
+                    <text x="280" y="214" class="fc-txt">există și clasa ≠ anulată?</text>
+                    <path d="M415 204 H510" class="fc-line" />
+                    <text x="455" y="196" class="fc-lbl">NU</text>
+                    <rect x="510" y="180" width="225" height="48" rx="10" class="fc-err" />
+                    <text x="622" y="204" class="fc-txt">Eroare: date invalide / anulată</text>
+
+                    <path d="M280 250 V280" class="fc-line" />
+                    <text x="294" y="268" class="fc-lbl">DA</text>
+
+                    <!-- DECIZIE 2: Abonament valabil la data clasei -->
+                    <polygon points="280,280 415,328 280,376 145,328" class="fc-dec" />
+                    <text x="280" y="320" class="fc-txt">Are abonament valabil</text>
+                    <text x="280" y="336" class="fc-txt">la data clasei?</text>
+                    <path d="M415 328 H510" class="fc-line" />
+                    <text x="455" y="320" class="fc-lbl">NU</text>
+                    <rect x="510" y="304" width="225" height="48" rx="10" class="fc-err" />
+                    <text x="622" y="328" class="fc-txt">Eroare: abonament expirat</text>
+
+                    <path d="M280 376 V406" class="fc-line" />
+                    <text x="294" y="394" class="fc-lbl">DA</text>
+
+                    <!-- DECIZIE 3: Duplicat (Algoritm F) -->
+                    <polygon points="280,406 415,452 280,498 145,452" class="fc-dec" />
+                    <text x="280" y="445" class="fc-txt">Membrul este deja</text>
+                    <text x="280" y="461" class="fc-txt">înscris la clasă?</text>
+                    <path d="M415 452 H510" class="fc-line" />
+                    <text x="455" y="444" class="fc-lbl">DA</text>
+                    <rect x="510" y="428" width="225" height="48" rx="10" class="fc-err" />
+                    <text x="622" y="452" class="fc-txt">Eroare: înscriere duplicată</text>
+
+                    <path d="M280 498 V528" class="fc-line" />
+                    <text x="294" y="516" class="fc-lbl">NU</text>
+
+                    <!-- CALCUL LOCURI LIBERE (Algoritm E) -->
+                    <rect x="135" y="528" width="290" height="46" rx="8" class="fc-node" />
+                    <text x="280" y="551" class="fc-txt">locuri_libere ← capacitate − confirmate</text>
+                    <path d="M280 574 V604" class="fc-line" />
+
+                    <!-- DECIZIE 4: locuri_libere > 0 -->
+                    <polygon points="280,604 405,646 280,688 155,646" class="fc-dec" />
+                    <text x="280" y="646" class="fc-txt">locuri_libere &gt; 0 ?</text>
+                    <path d="M405 646 H510" class="fc-line" />
+                    <text x="455" y="638" class="fc-lbl">NU</text>
+                    <rect x="510" y="622" width="225" height="48" rx="10" class="fc-err" />
+                    <text x="622" y="646" class="fc-txt">Eroare: capacitate atinsă</text>
+
+                    <path d="M280 688 V718" class="fc-line" />
+                    <text x="294" y="706" class="fc-lbl">DA</text>
+
+                    <!-- SALVARE & SUCCES -->
+                    <rect x="135" y="718" width="290" height="52" rx="10" class="fc-ok" />
+                    <text x="280" y="736" class="fc-txt">Adaugă înscrierea, salvează</text>
+                    <text x="280" y="753" class="fc-txt">Afișează mesaj de succes</text>
+
+                    <!-- Conectori spre STOP -->
+                    <path d="M280 770 V818" class="fc-line" />
+                    <path d="M622 228 V839 H364" fill="none" stroke="#6F5870" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr)" />
+
+                    <!-- STOP -->
+                    <rect x="200" y="818" width="160" height="42" rx="21" class="fc-start" />
+                    <text x="280" y="839" class="fc-txt fc-w">STOP</text>
+                  </svg>
+                </div>
+              </article>
+
+              <div class="grid-2">
+                <article class="panel">
+                  <div class="panel__head">
+                    <div>
+                      <h2>Pseudocod 1 · Suprapunere intervale (Algoritm G)</h2>
+                      <p class="panel__sub">Un instructor nu poate conduce două clase suprapuse</p>
+                    </div>
+                  </div>
+                  <pre class="pseudo"><span class="kw">FUNCȚIE</span> AreSuprapunereInstructor(listaClase, clasaNouă)
+  <span class="kw">DACĂ</span> clasaNouă.durată ≤ 0 <span class="kw">ATUNCI RETURNEAZĂ</span> FALS
+  început1 ← TransformăÎnMinute(clasaNouă.orăÎnceput)
+  sfârșit1 ← început1 + clasaNouă.durată
+
+  <span class="kw">PENTRU FIECARE</span> c <span class="kw">ÎN</span> listaClase <span class="kw">EXECUTĂ</span>
+    <span class="kw">DACĂ</span> c.id = clasaNouă.id <span class="kw">SAU</span> c.stare = "anulată" <span class="kw">ATUNCI CONTINUĂ</span>
+    <span class="kw">DACĂ</span> c.instructorId = clasaNouă.instructorId <span class="kw">ȘI</span> c.dată = clasaNouă.dată <span class="kw">ATUNCI</span>
+      început2 ← TransformăÎnMinute(c.orăÎnceput)
+      sfârșit2 ← început2 + c.durată
+      <span class="kw">DACĂ</span> început1 &lt; sfârșit2 <span class="kw">ȘI</span> început2 &lt; sfârșit1 <span class="kw">ATUNCI</span>
+        <span class="kw">RETURNEAZĂ</span> ADEVĂRAT, c  <span class="cm">// Conflict detectat</span>
+      <span class="kw">SFÂRȘIT DACĂ</span>
+    <span class="kw">SFÂRȘIT DACĂ</span>
+  <span class="kw">SFÂRȘIT PENTRU</span>
+  <span class="kw">RETURNEAZĂ</span> FALS
+<span class="kw">SFÂRȘIT FUNCȚIE</span></pre>
+                </article>
+
+                <article class="panel">
+                  <div class="panel__head">
+                    <div>
+                      <h2>Pseudocod 2 · Înscriere & capacitate (Algoritmii E, F)</h2>
+                      <p class="panel__sub">Validare completă înainte de confirmarea locului</p>
+                    </div>
+                  </div>
+                  <pre class="pseudo"><span class="kw">FUNCȚIE</span> ÎnscrieMembruLaClasă(idClasă, codMembru)
+  c ← CautăClasă(idClasă); m ← CautăMembru(codMembru)
+  <span class="kw">DACĂ</span> c = NIMIC <span class="kw">SAU</span> m = NIMIC <span class="kw">ATUNCI RETURNEAZĂ</span> "Eroare: inexistent"
+  <span class="kw">DACĂ</span> c.stare = "anulată" <span class="kw">ATUNCI RETURNEAZĂ</span> "Eroare: clasă anulată"
+
+  <span class="cm">// Regula 7: abonament valabil la data clasei</span>
+  <span class="kw">DACĂ NU</span> AreAbonamentValabil(m.id, c.dată) <span class="kw">ATUNCI</span>
+    <span class="kw">RETURNEAZĂ</span> "Eroare: fără abonament valabil"
+  <span class="kw">SFÂRȘIT DACĂ</span>
+
+  <span class="cm">// Algoritm F: detecție duplicat</span>
+  <span class="kw">DACĂ</span> ExistăÎnscriere(c.id, m.id) <span class="kw">ATUNCI</span>
+    <span class="kw">RETURNEAZĂ</span> "Eroare: membru deja înscris"
+  <span class="kw">SFÂRȘIT DACĂ</span>
+
+  <span class="cm">// Algoritm E: calcul locuri libere</span>
+  locuri_libere ← c.capacitate − NumărăÎnscrieri(c.id)
+  <span class="kw">DACĂ</span> locuri_libere ≤ 0 <span class="kw">ATUNCI RETURNEAZĂ</span> "Eroare: clasă plină"
+
+  AdaugăÎnscriere(c.id, m.id)
+  <span class="kw">RETURNEAZĂ</span> "Succes: loc rezervat"
+<span class="kw">SFÂRȘIT FUNCȚIE</span></pre>
+                </article>
+              </div>
+
+              <article class="panel">
+                <div class="panel__head">
+                  <div>
+                    <h2>Pseudocod 3 · Expirare și stare abonament (Algoritmii C, D, H, I)</h2>
+                    <p class="panel__sub">Calcul calendaristic sigur și protecție la împărțirea la zero</p>
+                  </div>
+                </div>
+                <pre class="pseudo"><span class="kw">FUNCȚIE</span> CalculeazăExpirareȘiStare(datăÎnceput, duratăZile, datăCurentă)
+  <span class="kw">DACĂ NU</span> EsteDatăValidă(datăÎnceput) <span class="kw">SAU</span> duratăZile ≤ 0 <span class="kw">ATUNCI</span>
+    <span class="kw">RETURNEAZĂ</span> "Eroare: parametri invalizi"
+  <span class="kw">SFÂRȘIT DACĂ</span>
+  datăExpirare ← AdaugăZileCalendaristice(datăÎnceput, duratăZile)
+
+  <span class="kw">DACĂ</span> datăCurentă &gt; datăExpirare <span class="kw">ATUNCI</span> stare ← "Expirat"
+  <span class="kw">ALTFEL DACĂ</span> DiferențăZile(datăCurentă, datăExpirare) ≤ 7 <span class="kw">ATUNCI</span> stare ← "Apropiat de expirare"
+  <span class="kw">ALTFEL</span> stare ← "Activ"
+  <span class="kw">SFÂRȘIT DACĂ</span>
+
+  <span class="cm">// Algoritm H: protecție la împărțirea la zero</span>
+  gradOcupare ← (capacitate &gt; 0) ? (confirmate / capacitate) × 100 : 0
+  <span class="kw">RETURNEAZĂ</span> datăExpirare, stare, gradOcupare
+<span class="kw">SFÂRȘIT FUNCȚIE</span></pre>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

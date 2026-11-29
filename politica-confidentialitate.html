@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Politica de confidențialitate – GeoFitt</title>
+    <meta name="description" content="Politica de confidențialitate, termenii și informațiile despre cookies ale site-ului GeoFitt." />
+    <meta name="keywords" content="politica confidențialitate GeoFitt, GDPR, termeni și condiții" />
+    <meta name="theme-color" content="#FFF6F9" />
+
+    <!-- Open Graph (previzualizare la distribuire). La publicare, pune URL-uri absolute la og:image și adaugă og:url. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeoFitt" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:title" content="Politica de confidențialitate – GeoFitt" />
+    <meta property="og:description" content="Politica de confidențialitate, termenii și informațiile despre cookies ale site-ului GeoFitt." />
+    <meta property="og:image" content="images/hero/hero-alergare.jpg" />
+
+    <!-- Favicon (placeholder SVG – poate fi înlocuit cu favicon-ul final) -->
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+
+    <!-- Fonturi Google: preconnect + display=swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Marchează că JS e activ (stările ascunse pentru animații se aplică doar atunci) -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#continut">Sari la conținut</a>
+
+    <!-- Preloader -->
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+          <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="preloader__bar"></div>
+    </div>
+
+    <!-- ===== HEADER (identic pe toate paginile) ===== -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="GeoFitt – pagina principală"
+          ><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+            <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M28.4 33 32 15h7.4M30.4 24.2h5.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg
+          ><span>Geo<b>Fitt</b></span></a
+        >
+        <nav class="nav" aria-label="Navigare principală">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="index.html">Acasă</a></li>
+            <li><a class="nav__link" href="despre.html">Despre</a></li>
+            <li><a class="nav__link" href="abonamente.html">Abonamente</a></li>
+            <li><a class="nav__link" href="antrenori.html">Antrenori</a></li>
+            <li><a class="nav__link" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <a class="header__account" href="cont.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Contul meu</span>
+          </a>
+          <a class="btn btn--primary btn--sm header__cta" href="abonamente.html" data-magnetic
+          ><span>Începe acum</span
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <button class="burger" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="meniu-mobil">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Meniu mobil fullscreen -->
+    <div class="mobile-menu" id="meniu-mobil">
+      <nav aria-label="Navigare mobilă">
+        <ul class="mobile-menu__list">
+          <li>
+            <a class="mobile-menu__link" href="index.html" style="--i: 0"><small>01</small>Acasă</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="despre.html" style="--i: 1"><small>02</small>Despre</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="abonamente.html" style="--i: 2"><small>03</small>Abonamente</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="antrenori.html" style="--i: 3"><small>04</small>Antrenori</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="contact.html" style="--i: 4"><small>05</small>Contact</a>
+          </li>
+          <li>
+            <a class="mobile-menu__link" href="cont.html" style="--i: 5"><small>06</small>Contul meu</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__foot">
+        <a class="btn btn--primary" href="abonamente.html"
+          ><span>Începe acum</span
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" /></svg
+        ></a>
+        <ul class="social">
+          <!-- SOCIAL MEDIA: înlocuiește href="#" cu linkurile reale ale sălii -->
+          <li>
+            <a href="#" aria-label="GeoFitt pe Instagram"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <path d="M17.5 6.5h.01" /></svg
+            ></a>
+          </li>
+          <li>
+            <a href="#" aria-label="GeoFitt pe Facebook"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+            ></a>
+          </li>
+          <li>
+            <a href="#" aria-label="GeoFitt pe TikTok"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5" /></svg
+            ></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <main id="continut">
+      <!-- Hero mic -->
+      <section class="page-hero">
+        <div class="hero__bg" data-parallax>
+          <img src="images/galerie/sala-panoramica.jpg" alt="Interiorul sălii GeoFitt" width="1280" height="700" fetchpriority="high" />
+        </div>
+        <div class="hero__overlay"></div>
+        <div class="hero__lines"></div>
+        <div class="container">
+          <nav class="breadcrumb hero-fade" aria-label="Fir de navigare">
+            <a href="index.html">Acasă</a><span aria-hidden="true">/</span><span>Confidențialitate</span>
+          </nav>
+          <h1 class="page-hero__title split">
+            <span class="w"><span style="--i: 0">Politica</span></span> <span class="w"><span style="--i: 1">de</span></span
+            ><br /><span class="w"><span class="accent" style="--i: 2">confidențialitate</span></span>
+          </h1>
+          <p class="page-hero__sub hero-fade" style="--d: 150">Cum colectăm, folosim și protejăm datele tale personale.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container prose">
+          <!-- TEXT JURIDIC PLACEHOLDER: structură orientativă. Înlocuiește cu documentele finale, validate de un jurist. -->
+          <p class="notice">
+            Această pagină conține un text orientativ. Înainte de publicare, înlocuiește-l cu politica de confidențialitate și termenii finali ai GeoFitt,
+            completați cu datele firmei (denumire, CUI, sediu).
+          </p>
+          <h2>Ce date colectăm</h2>
+          <p>
+            Prin formularul de contact colectăm numele, adresa de email, numărul de telefon și mesajul pe care ni-l trimiți. Nu colectăm alte date fără acordul
+            tău.
+          </p>
+          <h2>Cum folosim datele</h2>
+          <p>Folosim datele exclusiv pentru a răspunde solicitării tale. Nu le vindem și nu le transmitem către terți în scopuri de marketing.</p>
+          <h2>Drepturile tale</h2>
+          <p>
+            Conform Regulamentului (UE) 2016/679 (GDPR), ai dreptul de acces, rectificare, ștergere, restricționare, portabilitate și opoziție. Ne poți scrie
+            oricând la <a class="accent" href="mailto:contact@geofitt.ro">contact@geofitt.ro</a>.
+          </p>
+          <h2 id="termeni">Termeni și condiții</h2>
+          <p>
+            Conținutul acestui site are scop informativ. Prețurile și programul afișate pot fi modificate; valorile actualizate sunt cele comunicate la recepția
+            sălii.
+          </p>
+          <h2 id="cookies">Cookies</h2>
+          <p>
+            Site-ul nu folosește cookie-uri de urmărire. Păstrăm în browserul tău o singură informație tehnică, pe durata sesiunii, ca animația de încărcare să
+            nu se repete la fiecare pagină. Harta încorporată și fonturile sunt servite de Google și pot fi supuse politicilor Google.
+          </p>
+          <p style="margin-top: 36px">
+            <a class="btn btn--primary" href="contact.html" data-magnetic
+              ><span>Ai o întrebare? Scrie-ne</span
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" /></svg
+            ></a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER (identic pe toate paginile) ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__about">
+            <a class="logo" href="index.html" aria-label="GeoFitt – pagina principală"
+              ><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path d="M14 4h30L34 44H4z" fill="#FF6FA8" />
+                <path d="M25.5 15H17l-3.6 18h8.4l1.8-8.4h-4.6" fill="none" stroke="#0F0A12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                  d="M28.4 33 32 15h7.4M30.4 24.2h5.6"
+                  fill="none"
+                  stroke="#0F0A12"
+                  stroke-width="3.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              ><span>Geo<b>Fitt</b></span></a
+            >
+            <p>Sală de forță, cardio și clase de grup. Antrenori certificați, echipamente întreținute și o comunitate care te ține în priză.</p>
+            <ul class="social">
+              <!-- SOCIAL MEDIA: înlocuiește href="#" cu linkurile reale ale sălii -->
+              <li>
+                <a href="#" aria-label="GeoFitt pe Instagram"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <path d="M17.5 6.5h.01" /></svg
+                ></a>
+              </li>
+              <li>
+                <a href="#" aria-label="GeoFitt pe Facebook"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg
+                ></a>
+              </li>
+              <li>
+                <a href="#" aria-label="GeoFitt pe TikTok"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5" /></svg
+                ></a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Linkuri rapide</h3>
+            <ul class="footer__links">
+              <li><a href="index.html">Acasă</a></li>
+              <li><a href="despre.html">Despre noi</a></li>
+              <li><a href="abonamente.html">Abonamente</a></li>
+              <li><a href="antrenori.html">Antrenori</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="cont.html">Contul meu</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Program</h3>
+            <!-- PROGRAM DE VERIFICAT -->
+            <ul class="footer__links">
+              <li>Luni – Vineri: 06:00 – 23:00</li>
+              <li>Sâmbătă – Duminică: 08:00 – 21:00</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <!-- DATE DE CONTACT DE VERIFICAT: adresă, telefon, email -->
+            <ul class="footer__links">
+              <li>Strada [Nume], nr. [X], [Oraș]</li>
+              <li><a href="tel:+40700000000">07xx xxx xxx</a></li>
+              <li><a href="mailto:contact@geofitt.ro">contact@geofitt.ro</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© <span data-year>2026</span> GeoFitt. Toate drepturile rezervate.</p>
+          <ul class="footer__legal">
+            <li><a href="politica-confidentialitate.html">Politica de confidențialitate</a></li>
+            <li><a href="politica-confidentialitate.html#termeni">Termeni și condiții</a></li>
+            <li><a href="politica-confidentialitate.html#cookies">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="Înapoi sus">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </svg>
+    </button>
+
+    <script src="js/store.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
